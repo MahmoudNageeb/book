@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" style=""><head><meta charset="utf-8">
+    
+    
+    <title>موسوعة الإلكترونيات والأردوينو والـ ESP32</title>
+    
+    
+    <style>
+      :root {
+        --navy: #0a1f3a;
+        --gold: #c9a961;
+        --cream: #faf6ed;
+        --teal: #1a8a8a;
+        --coral: #e8744f;
+        --page-bg: #fcfaf5;
+        --text-main: #112a46;
+      }
+
+      body {
+        font-family: 'Tajawal', sans-serif;
+        background-color: #e0e5ec; /* Background for viewer outside pages */
+        color: var(--text-main);
+        margin: 0;
+        padding: 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        counter-reset: pageNum;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .cairo-font {
+        font-family: 'Cairo', sans-serif;
+        color: var(--navy);
+        margin-bottom: 0.5rem;
+      }
+
+      code,
+      pre,
+      .mono-font {
+        font-family: 'JetBrains Mono', monospace;
+        direction: ltr;
+        text-align: left;
+      }
+
+      p {
+        font-size: 11.5pt;
+        line-height: 1.7;
+        margin-bottom: 0.8rem;
+        text-align: justify;
+      }
+
+      /* Strict Page Setup */
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 22mm 18mm 18mm 18mm;
+        margin-bottom: 20px;
+        background-color: var(--page-bg);
+        page-break-after: always;
+        break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        overflow: hidden;
+        position: relative;
+        box-sizing: border-box;
+        box-shadow: 0 10px 30px rgba(10, 31, 58, 0.15);
+        border: 1px solid var(--gold);
+        counter-increment: pageNum;
+      }
+
+      .page::before {
+        content: '';
+        position: absolute;
+        top: 5mm;
+        bottom: 5mm;
+        left: 5mm;
+        right: 5mm;
+        border: 1px solid rgba(201, 169, 97, 0.3);
+        pointer-events: none;
+        z-radius: 5px;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      @media print {
+        body {
+          background: none;
+          padding: 0;
+        }
+        .page {
+          margin: 0;
+          box-shadow: none;
+          border: none;
+        }
+        .page::before {
+          display: none;
+        } /* Optional: hide inner border on print if needed */
+      }
+
+      /* Header & Footer */
+      .header {
+        position: absolute;
+        top: 10mm;
+        left: 18mm;
+        right: 18mm;
+        height: 10mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1.5px solid var(--gold);
+        font-family: 'Cairo', sans-serif;
+        font-size: 9.5pt;
+        color: var(--navy);
+        font-weight: 600;
+        z-index: 10;
+      }
+
+      .footer {
+        position: absolute;
+        bottom: 10mm;
+        left: 18mm;
+        right: 18mm;
+        height: 10mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1.5px solid var(--gold);
+        font-family: 'Cairo', sans-serif;
+        font-size: 9.5pt;
+        color: var(--navy);
+        z-index: 10;
+      }
+
+      .page-num::after {
+        content: counter(pageNum);
+        font-weight: bold;
+        color: var(--coral);
+      }
+
+      .progress-bar {
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 4px;
+        background-color: var(--gold);
+        z-index: 20;
+      }
+
+      .content-area {
+        position: absolute;
+        top: 25mm;
+        bottom: 25mm;
+        left: 18mm;
+        right: 18mm;
+        overflow: hidden;
+      }
+
+      /* Cover Page Styling */
+      .cover-page {
+        background: linear-gradient(135deg, var(--navy) 0%, #051021 100%);
+        color: var(--cream);
+        text-align: center;
+        border: 8px solid var(--gold);
+      }
+      .cover-page::before {
+        border-color: rgba(255, 255, 255, 0.1);
+      }
+
+      .cover-title {
+        font-family: 'Cairo', sans-serif;
+        font-size: 42pt;
+        font-weight: 900;
+        color: var(--gold);
+        line-height: 1.2;
+        margin-top: 30mm;
+        text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      }
+
+      .cover-subtitle {
+        font-size: 18pt;
+        color: var(--cream);
+        font-weight: 400;
+        letter-spacing: 1px;
+        margin-top: 5mm;
+        opacity: 0.9;
+      }
+
+      .cover-svg-container {
+        margin-top: 15mm;
+        height: 100mm;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .cover-author {
+        position: absolute;
+        bottom: 30mm;
+        width: 100%;
+        left: 0;
+        font-size: 16pt;
+        font-weight: 700;
+        color: var(--teal);
+      }
+
+      /* Chapter Title Page */
+      .part-cover {
+        background: var(--cream);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .part-number {
+        font-size: 24pt;
+        color: var(--coral);
+        font-weight: 900;
+        margin-bottom: 10mm;
+        border: 2px solid var(--gold);
+        padding: 10px 40px;
+        border-radius: 50px;
+      }
+      .part-title {
+        font-size: 38pt;
+        color: var(--navy);
+        font-weight: 900;
+      }
+
+      .chapter-header-box {
+        background: linear-gradient(to left, var(--cream), transparent);
+        border-right: 6px solid var(--gold);
+        padding: 15px 25px;
+        margin-bottom: 8mm;
+        border-radius: 10px 0 0 10px;
+      }
+      .chapter-header-box h1 {
+        font-size: 26pt;
+        margin: 0;
+        color: var(--navy);
+      }
+      .chapter-summary {
+        font-size: 12pt;
+        color: var(--teal);
+        font-weight: 600;
+        margin-top: 5px;
+      }
+
+      /* Note Boxes */
+      .box {
+        padding: 15px 20px;
+        margin: 15px 0;
+        border-radius: 8px;
+        position: relative;
+        background: #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+      .box-title {
+        font-family: 'Cairo', sans-serif;
+        font-weight: 800;
+        font-size: 13pt;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .box-info {
+        border-right: 5px solid var(--teal);
+        background: rgba(26, 138, 138, 0.05);
+      }
+      .box-info .box-title {
+        color: var(--teal);
+      }
+
+      .box-warn {
+        border-right: 5px solid var(--coral);
+        background: rgba(232, 116, 79, 0.05);
+      }
+      .box-warn .box-title {
+        color: var(--coral);
+      }
+
+      .box-tip {
+        border-right: 5px solid var(--gold);
+        background: rgba(201, 169, 97, 0.05);
+      }
+      .box-tip .box-title {
+        color: var(--gold);
+      }
+
+      .box-formula {
+        border-right: 5px solid var(--navy);
+        background: rgba(10, 31, 58, 0.05);
+        text-align: center;
+      }
+      .box-formula .box-title {
+        color: var(--navy);
+        justify-content: center;
+      }
+      .formula-text {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 16pt;
+        font-weight: bold;
+        color: var(--navy);
+        direction: ltr;
+        display: inline-block;
+        padding: 10px;
+        background: #fff;
+        border-radius: 5px;
+        border: 1px dashed var(--gold);
+      }
+
+      .box-example {
+        border: 2px dashed var(--teal);
+        background: #fff;
+      }
+      .box-example .box-title {
+        color: var(--navy);
+      }
+
+      .remember-box {
+        background: var(--navy);
+        color: var(--cream);
+        padding: 20px;
+        border-radius: 12px;
+        margin-top: 20px;
+      }
+      .remember-box h3 {
+        color: var(--gold);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 10px;
+      }
+      .remember-box ul {
+        margin-bottom: 0;
+      }
+      .remember-box li {
+        color: #fff;
+        margin-bottom: 5px;
+      }
+
+      /* Tables */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 15px 0;
+        font-size: 10.5pt;
+      }
+      th {
+        background-color: var(--navy);
+        color: var(--gold);
+        padding: 10px;
+        font-family: 'Cairo';
+        border: 1px solid var(--navy);
+      }
+      td {
+        padding: 10px;
+        border: 1px solid #d0d7e0;
+        text-align: center;
+      }
+      tr:nth-child(even) {
+        background-color: rgba(201, 169, 97, 0.05);
+      }
+
+      /* TOC */
+      .toc-part {
+        font-family: 'Cairo';
+        font-weight: 800;
+        font-size: 14pt;
+        color: var(--coral);
+        margin-top: 15px;
+        border-bottom: 2px solid var(--gold);
+        padding-bottom: 5px;
+      }
+      .toc-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 8px;
+        font-size: 11pt;
+      }
+      .toc-item::before {
+        content: '';
+        flex-grow: 1;
+        border-bottom: 1px dotted var(--navy);
+        margin: 0 10px;
+        opacity: 0.3;
+      }
+      .toc-page {
+        font-weight: bold;
+        color: var(--teal);
+      }
+
+      /* Animations */
+      @keyframes rotate {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: scale(1.05);
+          opacity: 0.7;
+        }
+      }
+      @keyframes flow {
+        100% {
+          stroke-dashoffset: -20;
+        }
+      }
+      @keyframes wave {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes glow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 5px var(--gold));
+        }
+        50% {
+          filter: drop-shadow(0 0 15px var(--coral));
+        }
+      }
+      @keyframes dash {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      /* SVG Containers */
+      .svg-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 15px 0;
+      }
+
+      .timeline {
+        border-right: 2px solid var(--gold);
+        padding-right: 15px;
+        margin: 15px 10px;
+      }
+      .timeline-item {
+        position: relative;
+        margin-bottom: 10px;
+      }
+      .timeline-item::before {
+        content: '';
+        position: absolute;
+        right: -21px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        background: var(--teal);
+        border-radius: 50%;
+        border: 2px solid #fff;
+      }
+    </style>
+  </head>
+  <body style="">
+    
+    <div class="page cover-page">
+      <div class="progress-bar" style="width: 100%"></div>
+      <h1 class="cover-title">موسوعة<br>الإلكترونيات<br>والأردوينو والـ ESP32</h1>
+      <div class="cover-subtitle">من الصفر إلى الاحتراف - الموسوعة العربية الشاملة</div>
+
+      <div class="cover-svg-container">
+        <svg width="250" height="250" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--gold)" stroke-width="2" style="animation: pulse 4s infinite"></circle>
+          <circle cx="100" cy="100" r="60" fill="none" stroke="var(--teal)" stroke-width="1" stroke-dasharray="5,5" style="animation: rotate 15s linear infinite"></circle>
+          <circle cx="100" cy="100" r="95" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"></circle>
+
+          
+          <rect x="75" y="75" width="50" height="50" rx="5" fill="var(--navy)" stroke="var(--gold)" stroke-width="3" style="animation: glow 3s infinite"></rect>
+          <text x="100" y="105" font-family="JetBrains Mono" font-size="14" fill="var(--cream)" text-anchor="middle">
+            MCU
+          </text>
+
+          
+          <g fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 100 20 L 100 75" stroke-dasharray="100" stroke-dashoffset="100" style="animation: dash 2s forwards infinite"></path>
+            <path d="M 100 180 L 100 125" stroke-dasharray="100" stroke-dashoffset="100" style="animation: dash 2.5s forwards infinite"></path>
+            <path d="M 20 100 L 75 100" stroke-dasharray="100" stroke-dashoffset="100" style="animation: dash 2.2s forwards infinite"></path>
+            <path d="M 180 100 L 125 100" stroke-dasharray="100" stroke-dashoffset="100" style="animation: dash 2.8s forwards infinite"></path>
+          </g>
+
+          
+          <circle cx="100" cy="20" r="6" fill="var(--teal)" style="animation: blink 2s infinite"></circle>
+          <circle cx="100" cy="180" r="6" fill="var(--teal)" style="animation: blink 2s infinite 0.5s"></circle>
+          <circle cx="20" cy="100" r="6" fill="var(--teal)" style="animation: blink 2s infinite 1s"></circle>
+          <circle cx="180" cy="100" r="6" fill="var(--teal)" style="animation: blink 2s infinite 1.5s"></circle>
+        </svg>
+      </div>
+
+      <div class="cover-author">
+        تأليف وتصميم: خبراء الإلكترونيات<br>
+        <span style="font-size: 12pt; color: var(--gold); font-family: 'JetBrains Mono'">v 1.0.0 | 2024</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 2%"></div>
+      <div class="content-area" style="display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          text-align: center;
+          background: #fff;
+          border-radius: 15px;
+          border: 1px solid var(--gold);
+          padding: 30px;">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M14.83 14.83a4 4 0 1 1 0-5.66"></path>
+        </svg>
+        <h2 style="margin-top: 20px">حقوق الطبع والنشر</h2>
+        <p style="text-align: center; max-width: 80%">
+          جميع الحقوق محفوظة © 2024.<br><br>
+          لا يجوز نسخ، أو إعادة طبع، أو تخزين، أو نقل أي جزء من هذا الكتاب بأي شكل من الأشكال أو بأي وسيلة إلكترونية، أو
+          ميكانيكية، أو تصويرية، أو تسجيلية، أو غير ذلك، دون الحصول على إذن كتابي مسبق.<br><br>
+          <strong>الإصدار الأول</strong><br>
+          صُمم هذا الكتاب ليكون مرجعاً تقنياً وعلمياً دقيقاً، وقد تم بذل أقصى جهد لضمان دقة المعلومات الواردة فيه، ومع
+          ذلك، يتم تقديم الدوائر والتصاميم للأغراض التعليمية والتطبيقية، ولا يتحمل المؤلفون مسؤولية أي أضرار ناتجة عن
+          التطبيق الخاطئ.
+        </p>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 3%"></div>
+      <div class="content-area" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center">
+        <h2 style="font-size: 30pt;
+            color: var(--navy);
+            border-bottom: 2px solid var(--coral);
+            padding-bottom: 10px;
+            margin-bottom: 30px;">
+          إهـــداء
+        </h2>
+        <p style="font-size: 16pt;
+            line-height: 2.2;
+            max-width: 70%;
+            font-family: 'Cairo', sans-serif;
+            font-style: italic;
+            color: var(--teal);">
+          "إلى كل عقل شَغوف يسعى لفهم كيف يعمل هذا العالم.. <br>
+          إلى كل مبتكر صغير يبدأ رحلته بليد (LED) ومقاومة وبطارية.. <br>
+          إلى المهندسين والطلاب والهواة الذين يصنعون المستقبل بأيديهم.. <br>
+          نُهديكم هذا العمل، ليكون سراجاً يضيء طريقكم نحو الاحتراف."
+        </p>
+        <svg width="100" height="50" viewBox="0 0 100 50" style="margin-top: 30px">
+          <path d="M 10 25 Q 25 5, 50 25 T 90 25" fill="none" stroke="var(--gold)" stroke-width="2" style="animation: dash 3s infinite alternate"></path>
+        </svg>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 4%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>المقدمة</span>
+      </div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>مقدمة المؤلف</h1>
+        </div>
+        <p>
+          مرحباً بك في عالم تسيره الإلكترونات، وتتحكم فيه البوابات المنطقية، وتنبض فيه المعالجات الدقيقة بالحياة. لقد
+          أصبحت الإلكترونيات العصب الرئيسي الذي يسيّر حياتنا اليومية؛ من الهواتف الذكية التي لا تفارق أيدينا، إلى
+          الأجهزة الطبية المعقدة، والسيارات الحديثة، وحتى أنظمة التحكم في الطائرات والمركبات الفضائية؛ كل شيء يعتمد في
+          جوهره على دوائر إلكترونية تتألف من عناصر أساسية دقيقة تتفاعل مع بعضها البعض بقوانين فيزيائية محكمة.
+        </p>
+        <p>
+          إن فهم هذه العناصر ليس حكراً على المهندسين والعلماء في المختبرات المعقمة فقط، بل هو بوابة للإبداع والابتكار
+          لكل هاوٍ ومبتكر يسعى لتحويل أفكاره إلى واقع ملموس. يهدف هذا الكتاب إلى تقديم شرح
+          <strong>"مبسّط بالتفصيل الممل"</strong> لكل جزء في عالم الإلكترونيات والأنظمة المدمجة، مبتعداً عن التعقيد
+          الأكاديمي الجاف، ومقترباً من الفهم العملي التطبيقي المباشر.
+        </p>
+        <p>
+          لقد لاحظنا وجود فجوة كبيرة في المحتوى العربي التقني؛ فإما أن تجد كتباً أكاديمية مليئة بالمعادلات المعقدة التي
+          تنفر المبتدئ، أو تجد شروحات سطحية على الإنترنت لا تبني أساساً هندسياً متيناً. لذلك، جاءت فكرة هذه الموسوعة
+          لتكون <strong>الجسر</strong> الذي يربط بين البساطة في الطرح، والعمق في المعلومة.
+        </p>
+        <div class="box box-info">
+          <div class="box-title">💡 الرؤية والمنهجية</div>
+          <p style="margin: 0">
+            بنينا هذا الكتاب على منهجية التدرج. سنبدأ معك من تركيب الذرة وحركة الإلكترون، مروراً بالمكونات الأساسية
+            كالترانزستور والمكثف، وصولاً إلى برمجة عقول إلكترونية متطورة مثل الأردوينو (Arduino) والـ ESP32، بل وربطها
+            بالأنظمة الميكانيكية لتبني روبوتك أو نظامك الذكي المتكامل.
+          </p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 5%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>كيف تستخدم هذا الكتاب</span>
+      </div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>كيف تستخدم هذا الكتاب؟</h1>
+        </div>
+        <p>
+          تم تصميم هذا الكتاب ليكون مرجعاً شاملاً ودليلاً تعليمياً في نفس الوقت. لضمان أقصى استفادة، صممنا مجموعة من
+          الأدوات البصرية وصناديق الملاحظات التي سترشدك خلال القراءة:
+        </p>
+
+        <div class="box box-info">
+          <div class="box-title">💡 ملاحظة (Note)</div>
+          <p>
+            يحتوي هذا الصندوق على معلومات إضافية، تفسيرات لبعض الظواهر، أو تلميحات تساعدك على فهم أعمق للموضوع المشروح.
+          </p>
+        </div>
+
+        <div class="box box-warn">
+          <div class="box-title">⚠️ تحذير (Warning)</div>
+          <p>
+            توقف واقرأ بعناية! هذا الصندوق ينبهك إلى أخطاء شائعة قد تؤدي إلى احتراق المكونات، أو إتلاف الدائرة، أو حتى
+            تعريض سلامتك الشخصية للخطر (مثل التعامل مع جهود عالية).
+          </p>
+        </div>
+
+        <div class="box box-tip">
+          <div class="box-title">✓ نصيحة احترافية (Pro Tip)</div>
+          <p>
+            خلاصة خبرة المهندسين العمليين. ستجد هنا أسرار المهنة، وطرق مختصرة لتشخيص الأعطال، واختيار المكونات
+            كالمحترفين.
+          </p>
+        </div>
+
+        <div class="box box-formula">
+          <div class="box-title">📐 صيغة رياضية (Formula)</div>
+          <div class="formula-text">V = I × R</div>
+          <p style="margin-top: 10px">
+            نضع القوانين الرياضية الهامة في هذا الإطار الواضح لتسهيل حفظها والرجوع إليها عند تصميم الدوائر.
+          </p>
+        </div>
+
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال محلول (Example)</div>
+          <p>تطبيق عملي للقوانين الرياضية خطوة بخطوة، لربط النظرية بالواقع والتأكد من فهمك لطريقة الحساب السليمة.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 6%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>جدول المحتويات</span>
+      </div>
+      <div class="content-area">
+        <h1 class="cairo-font" style="font-size: 24pt; color: var(--navy); border-bottom: 3px solid var(--gold); padding-bottom: 10px">
+          جدول المحتويات
+        </h1>
+
+        <div class="toc-part">المقدمة والتمهيد</div>
+        <div class="toc-item"><span>مقدمة المؤلف</span><span class="toc-page">4</span></div>
+        <div class="toc-item"><span>كيف تستخدم هذا الكتاب</span><span class="toc-page">5</span></div>
+        <div class="toc-item"><span>خريطة طريق التعلم</span><span class="toc-page">9</span></div>
+
+        <div class="toc-part">الباب الأول: أساسيات الكهرباء والإلكترونيات</div>
+        <div class="toc-item">
+          <span>الفصل 1: ما هي الكهرباء؟ (الذرة والإلكترونات)</span><span class="toc-page">11</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 2: الجهد والتيار والمقاومة - قانون أوم</span><span class="toc-page">14</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 3: التيار المستمر والمتردد (DC vs AC)</span><span class="toc-page">17</span>
+        </div>
+        <div class="toc-item"><span>الفصل 4: القدرة والطاقة الكهربائية</span><span class="toc-page">19</span></div>
+        <div class="toc-item"><span>الفصل 5: الوحدات والبادئات العالمية</span><span class="toc-page">21</span></div>
+        <div class="toc-item"><span>الفصل 6: المخططات الإلكترونية ورموزها</span><span class="toc-page">22</span></div>
+        <div class="toc-item">
+          <span>الفصل 7: الأدوات الأساسية للمبتدئ والمحترف</span><span class="toc-page">24</span>
+        </div>
+        <div class="toc-item"><span>الفصل 8: قراءة قيم المقاومات والمكثفات</span><span class="toc-page">26</span></div>
+
+        <div class="toc-part">الباب الثاني: العناصر الإلكترونية بالتفصيل</div>
+        <div class="toc-item">
+          <span>الفصل 9: المقاومات (Resistors) أنواعها وتطبيقاتها</span><span class="toc-page">35</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 10: المكثفات (Capacitors) وتخزين الطاقة</span><span class="toc-page">42</span>
+        </div>
+        <div class="toc-item"><span>الفصل 11: الملفات والمحاثات (Inductors)</span><span class="toc-page">50</span></div>
+        <div class="toc-item">
+          <span>الفصل 12: الثنائيات (Diodes) ومقومات التيار</span><span class="toc-page">56</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 13: الترانزستورات (BJT &amp; FET) - عصب التكنولوجيا</span><span class="toc-page">65</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 14: الثايرستورات والترياك (Thyristors)</span><span class="toc-page">78</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 15: الريليهات والمفاتيح (Relays &amp; Switches)</span><span class="toc-page">84</span>
+        </div>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 7%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>جدول المحتويات</span>
+      </div>
+      <div class="content-area">
+        <div class="toc-part">الباب الثالث: الدوائر المتكاملة والمنطق الرقمي</div>
+        <div class="toc-item">
+          <span>الفصل 16: مدخل إلى الدوائر المتكاملة (ICs)</span><span class="toc-page">95</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 17: المؤقت 555 الأسطوري وتطبيقاته</span><span class="toc-page">100</span>
+        </div>
+        <div class="toc-item"><span>الفصل 18: مكبرات العمليات (Op-Amps)</span><span class="toc-page">110</span></div>
+        <div class="toc-item"><span>الفصل 19: منظمات الجهد الخطية والمبدلة</span><span class="toc-page">118</span></div>
+        <div class="toc-item">
+          <span>الفصل 20: البوابات المنطقية الرقمية (Logic Gates)</span><span class="toc-page">125</span>
+        </div>
+
+        <div class="toc-part">الباب الرابع: Arduino من الصفر للاحتراف</div>
+        <div class="toc-item">
+          <span>الفصل 21: ما هو الأردوينو؟ نظرة على عائلة اللوحات</span><span class="toc-page">135</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 22: بيئة التطوير Arduino IDE وكتابة الكود الأول</span><span class="toc-page">142</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 23: لغة C++ للأردوينو (المتغيرات، الحلقات، الشروط)</span><span class="toc-page">150</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 24: الإدخال والإخراج الرقمي (Digital I/O)</span><span class="toc-page">165</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 25: الإدخال والإخراج التماثلي والـ PWM</span><span class="toc-page">174</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 26: التعامل مع الشاشات (LCD &amp; 7-Segment)</span><span class="toc-page">182</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 27: قراءة الحساسات (الحرارة، المسافة، الحركة)</span><span class="toc-page">195</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 28: بروتوكولات الاتصال (UART, I2C, SPI)</span><span class="toc-page">210</span>
+        </div>
+
+        <div class="toc-part">الباب الخامس: ESP32 وإنترنت الأشياء (IoT)</div>
+        <div class="toc-item">
+          <span>الفصل 29: الوحش الجديد ESP32 - الخصائص والمقارنة</span><span class="toc-page">225</span>
+        </div>
+        <div class="toc-item"><span>الفصل 30: برمجة ESP32 عبر Arduino IDE</span><span class="toc-page">232</span></div>
+        <div class="toc-item">
+          <span>الفصل 31: الاتصال بشبكة Wi-Fi وإنشاء Web Server</span><span class="toc-page">240</span>
+        </div>
+        <div class="toc-item"><span>الفصل 32: تقنية Bluetooth و BLE</span><span class="toc-page">255</span></div>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 8%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>جدول المحتويات</span>
+      </div>
+      <div class="content-area">
+        <div class="toc-part">الباب السادس: الميكانيكا والتحكم الحركي</div>
+        <div class="toc-item">
+          <span>الفصل 33: محركات التيار المستمر (DC Motors) ومكبرات القيادة (L298N)</span><span class="toc-page">265</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 34: المحركات السيرفو (Servo Motors) والتحكم الدقيق بالزاوية</span><span class="toc-page">275</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 35: المحركات الخطوية (Stepper Motors) وتطبيقاتها</span><span class="toc-page">282</span>
+        </div>
+        <div class="toc-item">
+          <span>الفصل 36: التروس (Gears) والبكرات وانتقال الحركة</span><span class="toc-page">290</span>
+        </div>
+
+        <div class="toc-part">الباب السابع: مختبر المشاريع التطبيقية (30+ مشروع)</div>
+        <div class="toc-item">
+          <span>المشاريع الأساسية (مصدر تغذية، إنذار ليزر، كاشف رطوبة...)</span><span class="toc-page">300</span>
+        </div>
+        <div class="toc-item">
+          <span>مشاريع الأردوينو (رادار بالموجات فوق الصوتية، ذراع آلي...)</span><span class="toc-page">320</span>
+        </div>
+        <div class="toc-item">
+          <span>مشاريع ESP32 (تحكم بالمنزل عبر الإنترنت، محطة طقس...)</span><span class="toc-page">345</span>
+        </div>
+
+        <div class="toc-part">الملاحق والفهرس</div>
+        <div class="toc-item">
+          <span>ملحق أ: دليل اختيار المكونات السريع وإيجاد البدائل</span><span class="toc-page">370</span>
+        </div>
+        <div class="toc-item">
+          <span>ملحق ب: خطة تشخيص الأعطال المتكررة (Troubleshooting)</span><span class="toc-page">375</span>
+        </div>
+        <div class="toc-item"><span>قاموس المصطلحات الإنجليزي-العربي</span><span class="toc-page">380</span></div>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 10%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>خريطة طريق التعلم</span>
+      </div>
+      <div class="content-area" style="display: flex; flex-direction: column; align-items: center">
+        <h2 class="cairo-font" style="margin-bottom: 20px">خريطة طريق التعلم</h2>
+        <svg width="100%" height="200mm" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+          
+          <path d="M 200 580 C 100 550, 100 450, 200 400 C 300 350, 300 250, 200 200 C 100 150, 100 80, 200 30" fill="none" stroke="var(--gold)" stroke-width="4" stroke-dasharray="10,10" style="animation: flow 20s linear infinite"></path>
+
+          
+          <circle cx="200" cy="580" r="15" fill="var(--teal)"></circle>
+          <text x="230" y="585" font-family="Cairo" font-size="16" fill="var(--navy)" font-weight="bold">
+            المستوى 1: الأساسيات
+          </text>
+          <text x="230" y="600" font-family="Tajawal" font-size="10" fill="#666">الجهد، التيار، قانون أوم</text>
+
+          
+          <circle cx="150" cy="485" r="15" fill="var(--teal)"></circle>
+          <text x="180" y="480" font-family="Cairo" font-size="16" fill="var(--navy)" font-weight="bold">
+            المستوى 2: العناصر
+          </text>
+          <text x="180" y="495" font-family="Tajawal" font-size="10" fill="#666">المقاومات، الترانزستورات، ICs</text>
+
+          
+          <circle cx="250" cy="300" r="15" fill="var(--coral)"></circle>
+          <text x="60" y="295" font-family="Cairo" font-size="16" fill="var(--navy)" font-weight="bold">
+            المستوى 3: الأردوينو
+          </text>
+          <text x="90" y="310" font-family="Tajawal" font-size="10" fill="#666">البرمجة، الحساسات، الشاشات</text>
+
+          
+          <circle cx="150" cy="115" r="15" fill="var(--coral)"></circle>
+          <text x="180" y="110" font-family="Cairo" font-size="16" fill="var(--navy)" font-weight="bold">
+            المستوى 4: الميكانيكا
+          </text>
+          <text x="180" y="125" font-family="Tajawal" font-size="10" fill="#666">المحركات، التروس، الروبوتات</text>
+
+          
+          <circle cx="200" cy="30" r="20" fill="var(--navy)" stroke="var(--gold)" stroke-width="3" style="animation: pulse 2s infinite"></circle>
+          <text x="235" y="35" font-family="Cairo" font-size="18" fill="var(--navy)" font-weight="bold">
+            المستوى 5: ESP32 و IoT
+          </text>
+          <text x="235" y="50" font-family="Tajawal" font-size="10" fill="#666">
+            الإنترنت، بلوتوث، الأنظمة المتقدمة
+          </text>
+        </svg>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page part-cover">
+      <div class="part-number">الباب الأول</div>
+      <h1 class="part-title">أساسيات الكهرباء<br>والإلكترونيات</h1>
+      <svg width="200" height="100" viewBox="0 0 200 100" style="margin-top: 20mm">
+        <polyline points="0,50 40,50 50,20 70,80 90,20 110,80 130,20 150,50 200,50" fill="none" stroke="var(--teal)" stroke-width="4" stroke-linejoin="round" style="animation: dash 2s infinite alternate"></polyline>
+      </svg>
+      <p style="margin-top: 20mm; font-size: 14pt; color: var(--navy); max-width: 80%">
+        الرحلة تبدأ من هنا. لا يمكنك بناء ناطحة سحاب دون أساس متين، ولا يمكنك تصميم دوائر ذكية دون فهم حقيقي لسلوك
+        الإلكترونات والقوانين التي تحكمها.
+      </p>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 12%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>الفصل 1: ما هي الكهرباء؟</span>
+      </div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 1: ما هي الكهرباء؟</h1>
+          <div class="chapter-summary">رحلة إلى داخل الذرة لفهم أصل الطاقة التي تشغل عالمنا.</div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">الذرة والإلكترونات (أساس المادة)</div>
+          <div class="timeline-item">الشحنة الكهربائية والتنافر والتجاذب</div>
+          <div class="timeline-item">المواد الموصلة والعازلة</div>
+        </div>
+
+        <h2>الذرة: البداية من الصفر</h2>
+        <p>
+          لفهم الكهرباء، يجب أن نغوص عميقاً في بنية المادة. كل شيء من حولنا (الأسلاك، البلاستيك، وحتى أجسامنا) يتكون من
+          جسيمات متناهية الصغر تسمى <strong>الذرات (Atoms)</strong>. تتكون الذرة من جزأين رئيسيين:
+        </p>
+        <ul>
+          <li>
+            <strong>النواة (Nucleus):</strong> تقع في المركز وتحتوي على بروتونات (موجبة الشحنة +) ونيوترونات (متعادلة).
+          </li>
+          <li>
+            <strong>الإلكترونات (Electrons):</strong> جسيمات صغيرة جداً سالبة الشحنة (-) تدور حول النواة في مدارات
+            بسرعات هائلة، تشبه دوران الكواكب حول الشمس.
+          </li>
+        </ul>
+
+        <div class="svg-container">
+          <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            
+            <circle cx="100" cy="100" r="15" fill="var(--coral)" style="animation: pulse 2s infinite"></circle>
+            <text x="100" y="104" font-family="Arial" font-size="12" fill="#fff" text-anchor="middle">+</text>
+
+            
+            <g style="animation: rotate 8s linear infinite; transform-origin: center">
+              <ellipse cx="100" cy="100" rx="80" ry="30" fill="none" stroke="var(--teal)" stroke-width="1.5"></ellipse>
+              <circle cx="20" cy="100" r="6" fill="var(--navy)"></circle>
+              <circle cx="180" cy="100" r="6" fill="var(--navy)"></circle>
+            </g>
+            <g style="animation: rotate 12s linear infinite reverse; transform-origin: center">
+              <ellipse cx="100" cy="100" rx="80" ry="30" fill="none" stroke="var(--gold)" stroke-width="1.5" transform="rotate(60 100 100)"></ellipse>
+              <circle cx="60" cy="30" r="6" fill="var(--navy)"></circle>
+              <circle cx="140" cy="170" r="6" fill="var(--navy)"></circle>
+            </g>
+            <g style="animation: rotate 10s linear infinite; transform-origin: center">
+              <ellipse cx="100" cy="100" rx="80" ry="30" fill="none" stroke="var(--teal)" stroke-width="1.5" transform="rotate(120 100 100)"></ellipse>
+              <circle cx="140" cy="30" r="6" fill="var(--navy)"></circle>
+              <circle cx="60" cy="170" r="6" fill="var(--navy)"></circle>
+            </g>
+          </svg>
+        </div>
+        <p style="text-align: center; font-size: 10pt; color: #666">
+          تمثيل تخطيطي لتركيب الذرة. النواة الموجبة في المركز والإلكترونات السالبة تدور حولها.
+        </p>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 14%"></div>
+      <div class="header">
+        <span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span>
+        <span>الفصل 1: ما هي الكهرباء؟</span>
+      </div>
+      <div class="content-area">
+        <h2>الإلكترونات الحرة والكهرباء</h2>
+        <p>
+          في بعض المواد، مثل المعادن (كالنحاس والذهب)، تكون الإلكترونات الموجودة في المدار الخارجي للذرة (إلكترونات
+          التكافؤ) مرتبطة ارتباطاً ضعيفاً بالنواة. هذه الإلكترونات تسمى
+          <strong>الإلكترونات الحرة (Free Electrons)</strong> لأنها قادرة على القفز من ذرة إلى أخرى بسهولة تامة إذا
+          تعرضت لقوة خارجية.
+        </p>
+        <div class="box box-info">
+          <div class="box-title">💡 تعريف الكهرباء الأساسي</div>
+          <p style="margin: 0">
+            الكهرباء ببساطة هي <strong>التدفق الموجه لهذه الإلكترونات الحرة</strong> عبر مادة موصلة (مثل سلك النحاس).
+          </p>
+        </div>
+
+        <h2>الموصلات والعوازل</h2>
+        <p>بناءً على وفرة الإلكترونات الحرة، تُقسم المواد في الطبيعة إلى:</p>
+        <ul>
+          <li>
+            <strong>الموصلات (Conductors):</strong> مواد تحتوي على عدد هائل من الإلكترونات الحرة، تسمح بمرور التيار
+            بسهولة. (مثل: الفضة، النحاس، الذهب، الألمنيوم).
+          </li>
+          <li>
+            <strong>العوازل (Insulators):</strong> مواد إلكتروناتها مرتبطة بقوة بالنواة ولا تملك إلكترونات حرة، تمنع
+            مرور التيار. (مثل: الزجاج، المطاط، الخشب، الهواء).
+          </li>
+          <li>
+            <strong>أشباه الموصلات (Semiconductors):</strong> مواد تقع في المنتصف بين الموصلات والعوازل (مثل السيليكون
+            والجرمانيوم). وهي الأساس السحري الذي بنيت عليه كل القطع الإلكترونية الحديثة كالترانزستور والـ ICs.
+          </li>
+        </ul>
+
+        <div class="svg-container">
+          <svg width="450" height="120" viewBox="0 0 450 120" xmlns="http://www.w3.org/2000/svg">
+            
+            <rect x="20" y="40" width="120" height="40" rx="5" fill="#fef9e7" stroke="var(--gold)" stroke-width="2"></rect>
+            <text x="80" y="30" font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle" font-weight="bold">موصل (Conductor)</text>
+            <g style="animation: pulse 1.5s infinite">
+              <circle cx="40" cy="60" r="3" fill="var(--coral)"></circle>
+              <circle cx="55" cy="60" r="3" fill="var(--coral)"></circle>
+              <circle cx="70" cy="60" r="3" fill="var(--coral)"></circle>
+              <circle cx="85" cy="60" r="3" fill="var(--coral)"></circle>
+              <circle cx="100" cy="60" r="3" fill="var(--coral)"></circle>
+              <circle cx="115" cy="60" r="3" fill="var(--coral)"></circle>
+            </g>
+            <text x="80" y="100" font-family="Tajawal" font-size="9" fill="#666" text-anchor="middle">إلكترونات حرة كثيرة</text>
+
+            
+            <rect x="165" y="40" width="120" height="40" rx="5" fill="#e8f4f8" stroke="var(--teal)" stroke-width="2"></rect>
+            <text x="225" y="30" font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle" font-weight="bold">شبه موصل</text>
+            <circle cx="190" cy="60" r="3" fill="var(--coral)"></circle>
+            <circle cx="225" cy="60" r="3" fill="var(--coral)"></circle>
+            <circle cx="260" cy="60" r="3" fill="var(--coral)"></circle>
+            <text x="225" y="100" font-family="Tajawal" font-size="9" fill="#666" text-anchor="middle">إلكترونات قليلة قابلة للتحكم</text>
+
+            
+            <rect x="310" y="40" width="120" height="40" rx="5" fill="#f8d7da" stroke="var(--coral)" stroke-width="2"></rect>
+            <text x="370" y="30" font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle" font-weight="bold">عازل (Insulator)</text>
+            <text x="370" y="65" font-family="Arial" font-size="14" fill="var(--coral)" text-anchor="middle">✕</text>
+            <text x="370" y="100" font-family="Tajawal" font-size="9" fill="#666" text-anchor="middle">لا توجد إلكترونات حرة</text>
+          </svg>
+        </div>
+
+        <div class="remember-box">
+          <h3>💎 تذكر دائماً</h3>
+          <ul>
+            <li>الذرة = نواة (موجبة) + إلكترونات (سالبة) تدور حولها.</li>
+            <li>الإلكترون الحر هو سر الكهرباء.</li>
+            <li>المعادن موصلات لأنها غنية بالإلكترونات الحرة.</li>
+            <li>أشباه الموصلات (Si) هي روح الإلكترونيات الحديثة.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer">
+        <span>ص <span class="page-num"></span> من ٣٠٠</span>
+        <span>موسوعة الإلكترونيات</span>
+      </div>
+    </div>
+
+    
+    
+    
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 15%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 1: تكملة</span></div>
+      <div class="content-area">
+        <h2>كيف تتحرك الإلكترونات؟ مفهوم القوة الدافعة</h2>
+        <p>الإلكترونات الحرة في الموصل تتحرك عشوائياً بشكل طبيعي، لكن هذه الحركة العشوائية لا تنتج تياراً مفيداً. لكي يحدث تيار حقيقي، نحتاج إلى <strong>قوة دافعة</strong> توجه هذه الإلكترونات في اتجاه واحد. هذه القوة الدافعة تأتي من مصدر مثل البطارية أو المولد، وتسمى <strong>الجهد الكهربائي (Voltage)</strong> أو فرق الجهد.</p>
+        <p>تخيل أنبوباً مليئاً بكرات الزجاج (تمثل الإلكترونات). إذا رفعت أحد طرفي الأنبوب، ستبدأ الكرات بالتدحرج نحو الأسفل. هذا الميل (فرق الارتفاع) يشبه فرق الجهد، وحركة الكرات تشبه التيار الكهربائي.</p>
+        <div class="box box-tip">
+          <div class="box-title">✓ نصيحة احترافية</div>
+          <p>اتجاه التيار الاصطلاحي (Conventional Current) في الكتب والمخططات هو من القطب الموجب (+) إلى السالب (-). لكن الإلكترونات فعلياً تسير بالعكس (من - إلى +). لا تقلق من هذا التناقض — كل المعادلات والحسابات تستخدم الاتجاه الاصطلاحي.</p>
+        </div>
+        <h2>المغناطيسية والكهرباء: علاقة سحرية</h2>
+        <p>كل تيار كهربائي يولد حوله مجالاً مغناطيسياً، وكل مجال مغناطيسي متغير يولد تياراً كهربائياً. هذه العلاقة (يسميها الفيزيائيون الكهرومغناطيسية) هي أساس عمل المحركات، المحولات، والملفات.</p>
+        <div class="svg-container">
+          <svg width="380" height="160" viewBox="0 0 380 160">
+            <line x1="60" y1="80" x2="320" y2="80" stroke="var(--navy)" stroke-width="4"></line>
+            <g style="animation: flow 3s linear infinite">
+              <circle cx="100" cy="80" r="4" fill="var(--coral)"></circle>
+              <circle cx="170" cy="80" r="4" fill="var(--coral)"></circle>
+              <circle cx="240" cy="80" r="4" fill="var(--coral)"></circle>
+            </g>
+            <g fill="none" stroke="var(--teal)" stroke-width="1.5">
+              <ellipse cx="120" cy="80" rx="25" ry="15" style="animation: pulse 2s infinite"></ellipse>
+              <ellipse cx="190" cy="80" rx="35" ry="20" style="animation: pulse 2.5s infinite"></ellipse>
+              <ellipse cx="260" cy="80" rx="25" ry="15" style="animation: pulse 2s infinite 0.5s"></ellipse>
+            </g>
+            <text x="190" y="140" font-family="Tajawal" font-size="11" fill="var(--navy)" text-anchor="middle">المجال المغناطيسي يلتف حول السلك الذي يمر به تيار</text>
+          </svg>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 16%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 2: قانون أوم</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 2: الجهد، التيار، المقاومة وقانون أوم</h1>
+          <div class="chapter-summary">القانون الذهبي الذي يحكم كل دائرة كهربائية في الكون.</div>
+        </div>
+        <h2>الجهد الكهربائي (Voltage - V)</h2>
+        <p>الجهد هو "الضغط" أو "الدفع" الذي يدفع الإلكترونات للحركة عبر الموصل. وحدته <strong>الفولت (Volt - V)</strong>. كلما زاد الجهد، زادت الطاقة الممنوحة لكل إلكترون.</p>
+        <p>أمثلة عملية: بطارية AA = 1.5V، بطارية الموبايل = 3.7V، USB = 5V، السيارة = 12V، الكهرباء المنزلية = 220V (في الدول العربية).</p>
+        <h2>التيار الكهربائي (Current - I)</h2>
+        <p>التيار هو <strong>كمية</strong> الإلكترونات (الشحنة) التي تمر في نقطة معينة من الموصل خلال ثانية واحدة. وحدته <strong>الأمبير (Ampere - A)</strong>. التيار الكبير يعني تدفق إلكترونات أكثر، وبالتالي طاقة أكبر تنتقل في الزمن نفسه.</p>
+        <h2>المقاومة (Resistance - R)</h2>
+        <p>المقاومة هي خاصية المادة في إعاقة مرور التيار الكهربائي. وحدتها <strong>الأوم (Ohm - Ω)</strong>. كلما زادت المقاومة، قلّ التيار المار. الموصلات لها مقاومة قليلة جداً، والعوازل لها مقاومة شبه لا نهائية.</p>
+        <div class="box box-formula">
+          <div class="box-title">📐 قانون أوم - أهم قانون في الإلكترونيات</div>
+          <div class="formula-text">V = I × R</div>
+          <p style="margin-top:10px">حيث: V = الجهد بالفولت، I = التيار بالأمبير، R = المقاومة بالأوم. ومنه نستخرج: <strong>I = V/R</strong> و <strong>R = V/I</strong></p>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال محلول 1: حساب التيار</div>
+          <p>دائرة بها بطارية 9V ومقاومة 3kΩ. ما قيمة التيار المار؟<br><span class="mono-font">I = V / R = 9 / 3000 = 0.003 A = 3 mA</span></p>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال محلول 2: حساب المقاومة</div>
+          <p>نريد أن يمر تيار 20mA في LED مغذى من بطارية 5V (مع جهد LED = 2V). ما قيمة المقاومة المطلوبة؟<br><span class="mono-font">V_R = 5 - 2 = 3V<br>R = V_R / I = 3 / 0.02 = 150 Ω</span></p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 18%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 2: تكملة</span></div>
+      <div class="content-area">
+        <h2>مثلث قانون أوم: حيلة لتذكره مدى الحياة</h2>
+        <p>المثلث السحري يساعدك على استنتاج أي من الثلاثة (V أو I أو R) إذا عرفت اثنين منها. ضع إصبعك على القيمة المجهولة وستظهر لك العلاقة الصحيحة:</p>
+        <div class="svg-container">
+          <svg width="320" height="280" viewBox="0 0 320 280">
+            <polygon points="160,20 30,250 290,250" fill="#fef9e7" stroke="var(--gold)" stroke-width="3"></polygon>
+            <line x1="30" y1="155" x2="290" y2="155" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6,4"></line>
+            <line x1="160" y1="155" x2="160" y2="250" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6,4"></line>
+            <text x="160" y="110" font-family="Cairo" font-size="50" fill="var(--coral)" text-anchor="middle" font-weight="900">V</text>
+            <text x="80" y="220" font-family="Cairo" font-size="40" fill="var(--teal)" text-anchor="middle" font-weight="900">I</text>
+            <text x="240" y="220" font-family="Cairo" font-size="40" fill="var(--navy)" text-anchor="middle" font-weight="900">R</text>
+          </svg>
+        </div>
+        <h2>التشبيه المائي (Water Analogy) — الطريقة الأسهل لفهم الكهرباء</h2>
+        <p>تخيل خزان ماء مرتفع متصل بأنبوب ينتهي بحنفية:</p>
+        <table>
+          <tbody><tr><th>المفهوم الكهربائي</th><th>الوحدة</th><th>المُقابل المائي</th></tr>
+          <tr><td>الجهد (V)</td><td>فولت</td><td>ارتفاع الخزان (الضغط)</td></tr>
+          <tr><td>التيار (I)</td><td>أمبير</td><td>كمية الماء الجارية في الثانية</td></tr>
+          <tr><td>المقاومة (R)</td><td>أوم</td><td>قطر الأنبوب (الضيق يعيق التدفق)</td></tr>
+          <tr><td>القدرة (P)</td><td>واط</td><td>قوة الماء عند خروجه</td></tr>
+        </tbody></table>
+        <div class="box box-info">
+          <div class="box-title">💡 ملاحظة هامة</div>
+          <p>إذا رفعت ارتفاع الخزان (V) ضوعف التدفق (I). وإذا ضيقت الأنبوب (R) قل التدفق. هذه هي القصة كلها في جملتين.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 19%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 2: التوالي والتوازي</span></div>
+      <div class="content-area">
+        <h2>الدوائر التسلسلية (Series) والتفرعية (Parallel)</h2>
+        <p>كل دائرة في العالم بُنيت من توصيلين أساسيين: التوالي والتوازي. فهمهما هو نصف فهم الإلكترونيات.</p>
+        <h3>1) التوالي (Series): مسار واحد للتيار</h3>
+        <p>المكونات تتصل واحداً تلو الآخر مثل قطار. التيار نفسه يمر في كل المكونات، لكن الجهد يتوزع عليها.</p>
+        <div class="box box-formula">
+          <div class="box-title">📐 قوانين التوالي</div>
+          <div class="formula-text">R_total = R1 + R2 + R3 + ...<br>I_total = I1 = I2 = I3<br>V_total = V1 + V2 + V3</div>
+        </div>
+        <h3>2) التوازي (Parallel): عدة مسارات للتيار</h3>
+        <p>المكونات تتصل في عدة مسارات بين نفس النقطتين. الجهد نفسه على كل المكونات، لكن التيار ينقسم.</p>
+        <div class="box box-formula">
+          <div class="box-title">📐 قوانين التوازي</div>
+          <div class="formula-text">1/R_total = 1/R1 + 1/R2 + 1/R3<br>V_total = V1 = V2 = V3<br>I_total = I1 + I2 + I3</div>
+        </div>
+        <div class="svg-container">
+          <svg width="500" height="160" viewBox="0 0 500 160">
+            <text x="100" y="20" font-family="Cairo" font-size="13" fill="var(--navy)" text-anchor="middle" font-weight="bold">توالي</text>
+            <line x1="20" y1="80" x2="50" y2="80" stroke="var(--navy)" stroke-width="2"></line>
+            <polyline points="50,80 60,70 80,90 100,70 120,90 140,70 150,80" fill="none" stroke="var(--navy)" stroke-width="2"></polyline>
+            <line x1="150" y1="80" x2="180" y2="80" stroke="var(--navy)" stroke-width="2"></line>
+            <text x="350" y="20" font-family="Cairo" font-size="13" fill="var(--navy)" text-anchor="middle" font-weight="bold">توازي</text>
+            <line x1="270" y1="80" x2="290" y2="80" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="290" y1="50" x2="290" y2="110" stroke="var(--navy)" stroke-width="2"></line>
+            <polyline points="290,50 300,40 320,60 340,40 360,60 380,40 390,50" fill="none" stroke="var(--navy)" stroke-width="2"></polyline>
+            <polyline points="290,110 300,100 320,120 340,100 360,120 380,100 390,110" fill="none" stroke="var(--navy)" stroke-width="2"></polyline>
+            <line x1="390" y1="50" x2="390" y2="110" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="390" y1="80" x2="430" y2="80" stroke="var(--navy)" stroke-width="2"></line>
+          </svg>
+        </div>
+        <div class="remember-box">
+          <h3>💎 تذكر</h3>
+          <ul>
+            <li>التوالي: المقاومة الكلية = مجموع المقاومات (تكبر).</li>
+            <li>التوازي: المقاومة الكلية أصغر من أصغر مقاومة (تصغر).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 20%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 3: DC vs AC</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 3: التيار المستمر (DC) والتيار المتردد (AC)</h1>
+          <div class="chapter-summary">الفرق بين عالمي البطاريات وعالم محطات الكهرباء.</div>
+        </div>
+        <h2>التيار المستمر (Direct Current - DC)</h2>
+        <p>التيار يتدفق في اتجاه واحد ثابت، من القطب الموجب إلى السالب. الجهد يبقى ثابتاً مع الزمن. مصادره: البطاريات، البنوك المشحونة، خرج محول AC-DC، الخلايا الشمسية.</p>
+        <h2>التيار المتردد (Alternating Current - AC)</h2>
+        <p>التيار يغير اتجاهه بشكل دوري (موجب ثم سالب) عشرات أو مئات المرات في الثانية. الجهد يأخذ شكل موجة جيبية (Sine Wave). تردد الكهرباء المنزلية في الدول العربية = 50Hz (50 دورة في الثانية).</p>
+        <div class="svg-container">
+          <svg width="500" height="160" viewBox="0 0 500 160">
+            <line x1="20" y1="80" x2="240" y2="80" stroke="#aaa" stroke-width="1" stroke-dasharray="3,3"></line>
+            <line x1="30" y1="40" x2="220" y2="40" stroke="var(--coral)" stroke-width="3"></line>
+            <text x="125" y="30" font-family="Cairo" font-size="12" fill="var(--coral)" text-anchor="middle" font-weight="bold">DC: جهد ثابت</text>
+            <line x1="280" y1="80" x2="490" y2="80" stroke="#aaa" stroke-width="1" stroke-dasharray="3,3"></line>
+            <path d="M 290 80 Q 310 30 330 80 T 370 80 T 410 80 T 450 80 T 490 80" fill="none" stroke="var(--teal)" stroke-width="3" style="animation: flow 2s linear infinite"></path>
+            <text x="385" y="30" font-family="Cairo" font-size="12" fill="var(--teal)" text-anchor="middle" font-weight="bold">AC: موجة جيبية</text>
+            <text x="125" y="130" font-family="Tajawal" font-size="11" fill="#444" text-anchor="middle">البطاريات، الدوائر الإلكترونية</text>
+            <text x="385" y="130" font-family="Tajawal" font-size="11" fill="#444" text-anchor="middle">الكهرباء المنزلية</text>
+          </svg>
+        </div>
+        <h2>المقارنة العملية</h2>
+        <table>
+          <tbody><tr><th>الخاصية</th><th>DC</th><th>AC</th></tr>
+          <tr><td>اتجاه التيار</td><td>ثابت</td><td>متغير دورياً</td></tr>
+          <tr><td>التردد</td><td>0 Hz</td><td>50/60 Hz</td></tr>
+          <tr><td>التخزين</td><td>سهل (بطاريات)</td><td>صعب جداً</td></tr>
+          <tr><td>النقل لمسافات</td><td>صعب (فقد عالٍ)</td><td>سهل (محولات)</td></tr>
+          <tr><td>دوائر الإلكترونيات</td><td>الأنسب</td><td>تحتاج تقويم أولاً</td></tr>
+        </tbody></table>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 22%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 4: القدرة</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 4: القدرة والطاقة الكهربائية</h1>
+          <div class="chapter-summary">لماذا تسخن المقاومة؟ ومتى يحترق المكون؟</div>
+        </div>
+        <h2>تعريف القدرة (Power - P)</h2>
+        <p>القدرة هي معدل استهلاك الطاقة في الزمن. وحدتها <strong>الواط (Watt - W)</strong>. كل عنصر يمر فيه تيار مع وجود فرق جهد عليه يستهلك قدرة، وغالباً تتحول هذه القدرة إلى حرارة (هذا يفسر سخونة الشاحن أو المعالج).</p>
+        <div class="box box-formula">
+          <div class="box-title">📐 معادلات القدرة الثلاث</div>
+          <div class="formula-text">P = V × I<br>P = I² × R<br>P = V² / R</div>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال محلول: قدرة مقاومة</div>
+          <p>مقاومة 100Ω يمر فيها تيار 50mA. ما القدرة المستهلكة؟<br><span class="mono-font">P = I² × R = (0.05)² × 100 = 0.25 W</span></p>
+          <p>إذن نحتاج مقاومة قدرتها 1/4 واط على الأقل، ويفضل 1/2 واط لهامش أمان.</p>
+        </div>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ تحذير: لماذا تحترق المقاومات؟</div>
+          <p>كل مقاومة لها <strong>قدرة قصوى</strong> مكتوبة على ورقة بياناتها (1/8W، 1/4W، 1/2W، 1W، 2W، 5W...). إذا حسبت أن المقاومة ستبدد قدرة 0.3W مثلاً، فلا تستخدم مقاومة 1/4W (=0.25W) لأنها ستحترق! استخدم 1/2W لتأمين الهامش الحراري.</p>
+        </div>
+        <h2>الطاقة (Energy - E) ووحدة كيلوواط ساعة</h2>
+        <p>الطاقة هي القدرة مضروبة في الزمن. وحدتها <strong>الجول (J)</strong> أو في الفواتير المنزلية <strong>كيلوواط ساعة (kWh)</strong>. مصباح 100W يعمل 10 ساعات يستهلك 1 kWh.</p>
+        <span class="formula-text" style="display:block;text-align:center;margin:15px;">E = P × t</span>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 23%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 5: الوحدات والبادئات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 5: الوحدات والبادئات العالمية (SI Prefixes)</h1>
+          <div class="chapter-summary">احفظها مرة واحدة لتفهم أي رقم في أي ورقة بيانات.</div>
+        </div>
+        <p>في الإلكترونيات نتعامل مع قيم صغيرة جداً (بيكوفاراد) وكبيرة جداً (ميجا أوم) معاً. لذلك نستخدم بادئات (Prefixes) مختصرة لتسهيل القراءة:</p>
+        <table>
+          <tbody><tr><th>البادئة</th><th>الرمز</th><th>القيمة</th><th>مثال</th></tr>
+          <tr><td>تيرا (Tera)</td><td>T</td><td>10¹²</td><td>1 TB = 1000 GB</td></tr>
+          <tr><td>جيجا (Giga)</td><td>G</td><td>10⁹</td><td>1 GHz = 10⁹ Hz</td></tr>
+          <tr><td>ميجا (Mega)</td><td>M</td><td>10⁶</td><td>1 MΩ = مليون أوم</td></tr>
+          <tr><td>كيلو (Kilo)</td><td>k</td><td>10³</td><td>1 kΩ = 1000 Ω</td></tr>
+          <tr><td>(الواحد)</td><td>—</td><td>10⁰ = 1</td><td>1 V = 1 V</td></tr>
+          <tr><td>ميلي (Milli)</td><td>m</td><td>10⁻³</td><td>1 mA = 0.001 A</td></tr>
+          <tr><td>مايكرو (Micro)</td><td>μ</td><td>10⁻⁶</td><td>1 μF = 0.000001 F</td></tr>
+          <tr><td>نانو (Nano)</td><td>n</td><td>10⁻⁹</td><td>1 nF = 0.001 μF</td></tr>
+          <tr><td>بيكو (Pico)</td><td>p</td><td>10⁻¹²</td><td>22 pF (مذبذبات)</td></tr>
+        </tbody></table>
+        <div class="box box-tip">
+          <div class="box-title">✓ نصيحة احترافية</div>
+          <p>عند التحويل، تذكر القاعدة الذهبية: عند الانتقال من بادئة أكبر إلى أصغر اضرب في 1000، والعكس قسم على 1000. مثلاً: 4.7 kΩ = 4700 Ω ، و 470 Ω = 0.47 kΩ.</p>
+        </div>
+        <div class="box box-info">
+          <div class="box-title">💡 خدعة سريعة لقراءة المقاومات</div>
+          <p>تكتب القيم على المخططات بدون فاصلة عشرية أحياناً، فتستبدل النقطة بحرف الوحدة: 4k7 = 4.7kΩ، 2R2 = 2.2Ω، 100R = 100Ω، 1M5 = 1.5MΩ.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 25%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 6: المخططات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 6: المخططات الإلكترونية ورموزها</h1>
+          <div class="chapter-summary">لغة المهندس الإلكتروني العالمية.</div>
+        </div>
+        <p>قبل أن تبني أي دائرة، يجب أن تستطيع <strong>قراءتها</strong>. المخطط (Schematic) هو خريطة الدائرة. تعلم رموز المكونات هو الخطوة الأولى لاحتراف الإلكترونيات.</p>
+        <div class="svg-container">
+          <svg width="540" height="280" viewBox="0 0 540 280">
+            <g font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle">
+              <g transform="translate(50,30)">
+                <polyline points="0,20 10,10 30,30 50,10 70,30 80,20" fill="none" stroke="var(--navy)" stroke-width="2"></polyline>
+                <text x="40" y="55">مقاومة</text>
+              </g>
+              <g transform="translate(180,30)">
+                <line x1="0" y1="20" x2="35" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="35" y1="5" x2="35" y2="35" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="45" y1="5" x2="45" y2="35" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="45" y1="20" x2="80" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <text x="40" y="55">مكثف</text>
+              </g>
+              <g transform="translate(310,30)">
+                <line x1="0" y1="20" x2="15" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <path d="M15,20 q5,-15 10,0 t10,0 t10,0 t10,0" fill="none" stroke="var(--navy)" stroke-width="2"></path>
+                <line x1="65" y1="20" x2="80" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <text x="40" y="55">ملف</text>
+              </g>
+              <g transform="translate(440,30)">
+                <line x1="0" y1="20" x2="30" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <polygon points="30,10 30,30 50,20" fill="var(--gold)" stroke="var(--navy)" stroke-width="1"></polygon>
+                <line x1="50" y1="10" x2="50" y2="30" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="50" y1="20" x2="80" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <text x="40" y="55">ثنائي</text>
+              </g>
+
+              <g transform="translate(50,130)">
+                <circle cx="40" cy="20" r="18" fill="none" stroke="var(--navy)" stroke-width="2"></circle>
+                <line x1="22" y1="20" x2="40" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="40" y1="5" x2="40" y2="35" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="40" y1="10" x2="55" y2="0" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="40" y1="30" x2="55" y2="40" stroke="var(--navy)" stroke-width="2"></line>
+                <text x="40" y="65">ترانزستور</text>
+              </g>
+              <g transform="translate(180,130)">
+                <line x1="20" y1="0" x2="20" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+                <rect x="0" y="20" width="40" height="20" fill="none" stroke="var(--navy)" stroke-width="2"></rect>
+                <line x1="20" y1="40" x2="20" y2="55" stroke="var(--navy)" stroke-width="2"></line>
+                <text x="40" y="65">بطارية</text>
+              </g>
+              <g transform="translate(310,130)">
+                <line x1="40" y1="0" x2="40" y2="25" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="20" y1="25" x2="60" y2="25" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="25" y1="32" x2="55" y2="32" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="32" y1="39" x2="48" y2="39" stroke="var(--navy)" stroke-width="2"></line>
+                <text x="40" y="65">أرضي GND</text>
+              </g>
+              <g transform="translate(440,130)">
+                <circle cx="40" cy="20" r="15" fill="none" stroke="var(--navy)" stroke-width="2"></circle>
+                <line x1="30" y1="10" x2="50" y2="30" stroke="var(--navy)" stroke-width="2"></line>
+                <line x1="50" y1="10" x2="30" y2="30" stroke="var(--navy)" stroke-width="2"></line>
+                <text x="40" y="65">مصباح</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="box box-info">
+          <div class="box-title">💡 قواعد قراءة المخطط</div>
+          <p>1) الموجب أعلى الورقة، السالب (GND) أسفلها. 2) تدفق الإشارة من اليسار لليمين. 3) السلكان المتقاطعان متصلان فقط إذا وجدت نقطة (Junction Dot). 4) كل مكون له اسم فريد (R1, C1, Q1, U1).</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 26%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 7: الأدوات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 7: الأدوات الأساسية للمبتدئ والمحترف</h1>
+          <div class="chapter-summary">صندوق الأدوات الذي يجب أن يمتلكه كل هاوي إلكترونيات.</div>
+        </div>
+        <h2>1) المولتيميتر (Multimeter) — عينك على الدائرة</h2>
+        <p>أهم أداة على الإطلاق. يقيس الجهد (V)، التيار (A)، والمقاومة (Ω). الأنواع: الرقمي (DMM) الأكثر شيوعاً ودقة، والتناظري (Analog) الذي يستخدم إبرة. ينصح للمبتدئ بمولتيميتر رقمي بسعر معقول مع وظائف: قياس الاستمرارية (Continuity)، اختبار الثنائيات (Diode Test)، قياس السعة (Capacitance).</p>
+        <h2>2) لوحة التجارب (Breadboard)</h2>
+        <p>لوحة بلاستيكية بها ثقوب متصلة داخلياً. تسمح ببناء الدوائر بسرعة بدون لحام. مثالية للنماذج الأولية والتجارب التعليمية.</p>
+        <h2>3) كاوية اللحام (Soldering Iron) ومعدات اللحام</h2>
+        <p>عند الانتقال من النموذج الأولي إلى المنتج النهائي، تحتاج للحام المكونات على لوحة PCB. الأدوات: كاوية 25-40W، قصدير 60/40 رصاصي أو خالٍ من الرصاص، إسفنجة مبللة، شفاطة قصدير، شريط نزع القصدير (Wick).</p>
+        <h2>4) مصدر التغذية المختبري (Bench Power Supply)</h2>
+        <p>مصدر قابل للتعديل (مثلاً 0-30V / 0-5A) مع حماية من القصر، يعطيك مرونة كاملة في تجاربك. للمبتدئ يكفي مصدر USB 5V أو محول AC-DC ثابت.</p>
+        <h2>5) راسم الإشارة (Oscilloscope)</h2>
+        <p>أداة المهندس المتقدم. يعرض شكل الموجة على شاشة لرؤية كيف يتغير الجهد مع الزمن. ضروري لتشخيص دوائر AC، PWM، الاتصالات الرقمية.</p>
+        <div class="box box-tip">
+          <div class="box-title">✓ نصيحة احترافية: ميزانية الأدوات</div>
+          <p>للبداية، استثمر 50-80$ في: مولتيميتر رقمي + Breadboard + أسلاك Jumper + مجموعة مقاومات وLEDs + كاوية رخيصة. كل أداة أخرى يمكن إضافتها لاحقاً حسب احتياجك.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 28%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 7: تكملة</span></div>
+      <div class="content-area">
+        <h2>كيف تستخدم المولتيميتر؟ (دليل عملي)</h2>
+        <h3>قياس الجهد (Voltage)</h3>
+        <ol>
+          <li>ضع المفتاح الدوار على V (للجهد المستمر) أو V~ (المتردد).</li>
+          <li>اختر النطاق المناسب (200V لقياس بطارية 9V مثلاً).</li>
+          <li>ضع الطرف الأحمر على القطب الموجب، الأسود على السالب — <strong>بالتوازي مع المكون</strong>.</li>
+        </ol>
+        <h3>قياس التيار (Current)</h3>
+        <ol>
+          <li>ضع المفتاح على A (مع اختيار نطاق mA أو A).</li>
+          <li>انقل السلك الأحمر إلى مدخل A أو mA (ليس V/Ω).</li>
+          <li>افتح الدائرة وضع المولتيميتر <strong>على التوالي</strong> ليمر التيار من خلاله.</li>
+        </ol>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ تحذير قاتل للمولتيميتر</div>
+          <p>إذا تركت المولتيميتر على وضع قياس التيار (A) ثم وضعته بالتوازي على بطارية أو مصدر، فستحدث دائرة قصر! سيحترق الفيوز الداخلي للمولتيميتر فوراً (وقد يحترق المولتيميتر نفسه). دائماً عُد إلى وضع V بعد قياس التيار.</p>
+        </div>
+        <h3>قياس المقاومة (Ω)</h3>
+        <ol>
+          <li>ضع المفتاح على Ω واختر النطاق.</li>
+          <li>افصل المقاومة عن أي تغذية كهربائية (مهم!).</li>
+          <li>ضع الأطراف على طرفي المقاومة (القطبية لا تهم).</li>
+        </ol>
+        <h3>اختبار الاستمرارية (Continuity)</h3>
+        <p>وضع شهير جداً للتحقق من اتصال الأسلاك. إذا كان السلك سليماً، يصدر المولتيميتر صفيراً. ممتاز لتشخيص أي قطع أو خطأ في التوصيل.</p>
+        <div class="box box-info">
+          <div class="box-title">💡 ملاحظة عن البيوت داخل المولتيميتر</div>
+          <p>المولتيميتر له فيوز داخلي يحميه من التيار العالي. إذا توقف عن قياس التيار فجأة، احتمال كبير أن الفيوز محترق ويحتاج استبدال (1A أو 10A عادة).</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 30%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 8: شفرة الألوان</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 8: شفرة الألوان للمقاومات</h1>
+          <div class="chapter-summary">قراءة قيمة أي مقاومة في 5 ثوانٍ بدون مولتيميتر.</div>
+        </div>
+        <p>المقاومات الصغيرة لا يمكن طباعة الأرقام عليها بوضوح، لذا اخترع المهندسون نظاماً ذكياً: حلقات ملونة. النظام الأكثر شيوعاً هو 4 حلقات و5 حلقات.</p>
+        <h2>الجدول الذهبي لشفرة الألوان</h2>
+        <table>
+          <tbody><tr><th>اللون</th><th>الرقم (1،2،3)</th><th>المضاعف (×10ⁿ)</th><th>التفاوت (Tolerance)</th></tr>
+          <tr><td style="background:#000;color:#fff">أسود</td><td>0</td><td>×1</td><td>—</td></tr>
+          <tr><td style="background:#8b4513;color:#fff">بني</td><td>1</td><td>×10</td><td>±1%</td></tr>
+          <tr><td style="background:#dc143c;color:#fff">أحمر</td><td>2</td><td>×100</td><td>±2%</td></tr>
+          <tr><td style="background:#ff8c00">برتقالي</td><td>3</td><td>×1k</td><td>—</td></tr>
+          <tr><td style="background:#ffd700">أصفر</td><td>4</td><td>×10k</td><td>—</td></tr>
+          <tr><td style="background:#228b22;color:#fff">أخضر</td><td>5</td><td>×100k</td><td>±0.5%</td></tr>
+          <tr><td style="background:#1e90ff;color:#fff">أزرق</td><td>6</td><td>×1M</td><td>±0.25%</td></tr>
+          <tr><td style="background:#9370db;color:#fff">بنفسجي</td><td>7</td><td>×10M</td><td>±0.1%</td></tr>
+          <tr><td style="background:#808080;color:#fff">رمادي</td><td>8</td><td>—</td><td>±0.05%</td></tr>
+          <tr><td style="background:#fff">أبيض</td><td>9</td><td>—</td><td>—</td></tr>
+          <tr><td style="background:#daa520;color:#fff">ذهبي</td><td>—</td><td>×0.1</td><td>±5%</td></tr>
+          <tr><td style="background:#c0c0c0">فضي</td><td>—</td><td>×0.01</td><td>±10%</td></tr>
+        </tbody></table>
+        <div class="box box-tip">
+          <div class="box-title">✓ حيلة لحفظ الترتيب</div>
+          <p>"أبني بيتاً برتقالياً أصفر أخضر أزرق بنفسجي رمادي أبيض" — أو حفظ النشيد الإنجليزي الشهير: "Black Brown Red Orange Yellow Green Blue Violet Gray White".</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 31%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>قراءة المقاومات</span></div>
+      <div class="content-area">
+        <h2>طريقة قراءة مقاومة 4 حلقات</h2>
+        <p>اقرأ من اليسار: <strong>الحلقة 1 = الرقم الأول، الحلقة 2 = الرقم الثاني، الحلقة 3 = المضاعف، الحلقة 4 = التفاوت</strong>. الحلقة الأخيرة (التفاوت) عادة ذهبية أو فضية وتكون معزولة عن باقي الحلقات.</p>
+        <div class="svg-container">
+          <svg width="500" height="180" viewBox="0 0 500 180">
+            <line x1="20" y1="90" x2="80" y2="90" stroke="#888" stroke-width="3"></line>
+            <rect x="80" y="60" width="320" height="60" rx="30" fill="#e8c396" stroke="#b8860b" stroke-width="2"></rect>
+            <line x1="420" y1="90" x2="480" y2="90" stroke="#888" stroke-width="3"></line>
+            <rect x="120" y="60" width="20" height="60" fill="#ffd700"></rect>
+            <rect x="160" y="60" width="20" height="60" fill="#9370db"></rect>
+            <rect x="200" y="60" width="20" height="60" fill="#dc143c"></rect>
+            <rect x="350" y="60" width="20" height="60" fill="#daa520"></rect>
+            <text x="130" y="45" font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle">أصفر</text>
+            <text x="170" y="45" font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle">بنفسجي</text>
+            <text x="210" y="45" font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle">أحمر</text>
+            <text x="360" y="45" font-family="Cairo" font-size="11" fill="var(--navy)" text-anchor="middle">ذهبي</text>
+            <text x="130" y="155" font-family="Arial" font-size="12" fill="var(--coral)" text-anchor="middle" font-weight="bold">4</text>
+            <text x="170" y="155" font-family="Arial" font-size="12" fill="var(--coral)" text-anchor="middle" font-weight="bold">7</text>
+            <text x="210" y="155" font-family="Arial" font-size="12" fill="var(--coral)" text-anchor="middle" font-weight="bold">×100</text>
+            <text x="360" y="155" font-family="Arial" font-size="12" fill="var(--coral)" text-anchor="middle" font-weight="bold">±5%</text>
+          </svg>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال: المقاومة في الصورة</div>
+          <p>أصفر(4) + بنفسجي(7) + أحمر(×100) + ذهبي(±5%)</p>
+          <p><strong>= 47 × 100 = 4700 Ω = 4.7 kΩ ± 5%</strong></p>
+          <p>المدى المسموح: من 4465 Ω إلى 4935 Ω.</p>
+        </div>
+        <h2>ترميز SMD الرقمي</h2>
+        <p>المقاومات السطحية SMD لا تستخدم ألواناً، بل أرقاماً. عادة 3 أرقام (أحياناً 4):</p>
+        <ul>
+          <li><strong>103</strong> = 10 × 10³ = 10,000 Ω = 10 kΩ</li>
+          <li><strong>472</strong> = 47 × 10² = 4700 Ω = 4.7 kΩ</li>
+          <li><strong>2R2</strong> = 2.2 Ω (الحرف R مكان الفاصلة)</li>
+          <li><strong>0</strong> = مقاومة 0 (مجرد جسر صفر أوم)</li>
+        </ul>
+        <div class="remember-box">
+          <h3>💎 ملخص الفصل</h3>
+          <ul><li>الحلقتان الأوليان رقمان، الثالثة مضاعف، الرابعة تفاوت.</li><li>الذهبي = ×0.1 / ±5%، الفضي = ×0.01 / ±10%.</li><li>SMD ثلاثي الأرقام: AB × 10^C.</li></ul>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 33%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>ترميز المكثفات</span></div>
+      <div class="content-area">
+        <h2>قراءة قيم المكثفات</h2>
+        <p>المكثفات الكيميائية الكبيرة (Electrolytic) تكتب قيمتها بوضوح، مثل: <span class="mono-font">470μF 25V</span>. لكن المكثفات السيراميكية والميكا الصغيرة تستخدم نظاماً رقمياً مكوناً من 3 أرقام، والقيمة الناتجة بالـ <strong>بيكوفاراد (pF)</strong>.</p>
+        <ul>
+          <li>الرقم الأول والثاني = القيمة الأساسية.</li>
+          <li>الرقم الثالث = عدد الأصفار المضافة.</li>
+        </ul>
+        <table>
+          <tbody><tr><th>الكود</th><th>الحساب</th><th>القيمة بـ pF</th><th>القيمة بـ μF</th></tr>
+          <tr><td>104</td><td>10 × 10⁴</td><td>100,000 pF</td><td>0.1 μF</td></tr>
+          <tr><td>473</td><td>47 × 10³</td><td>47,000 pF</td><td>0.047 μF</td></tr>
+          <tr><td>222</td><td>22 × 10²</td><td>2,200 pF</td><td>0.0022 μF</td></tr>
+          <tr><td>22</td><td>22 (مباشر)</td><td>22 pF</td><td>0.000022 μF</td></tr>
+          <tr><td>105</td><td>10 × 10⁵</td><td>1,000,000 pF</td><td>1 μF</td></tr>
+        </tbody></table>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ القطبية في المكثفات الكيميائية</div>
+          <p>المكثفات الإلكتروليتية (Electrolytic) <strong>قطبية</strong>! القطب السالب مكتوب عليه بالأبيض/الرمادي على الجسم، والقطب الموجب أطول. توصيل المكثف بالعكس قد يفجره فيزيائياً (انفجار حقيقي مع رائحة محترقة).</p>
+        </div>
+        <h2>الجهد الأقصى (Voltage Rating)</h2>
+        <p>كل مكثف له جهد أقصى يتحمله. تجاوزه يدمر الطبقة العازلة. القاعدة: اختر مكثفاً جهده الأقصى ضعف جهد الدائرة على الأقل. لدائرة 5V استخدم 16V، لدائرة 12V استخدم 25V، لدائرة 220V استخدم 400V.</p>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    
+    
+
+    
+    <div class="page part-cover">
+      <div class="part-number">الباب الثاني</div>
+      <h1 class="part-title">العناصر الإلكترونية<br>بالتفصيل</h1>
+      <svg width="200" height="100" viewBox="0 0 200 100" style="margin-top: 20mm">
+        <rect x="20" y="40" width="40" height="20" fill="none" stroke="var(--coral)" stroke-width="3" style="animation: pulse 2s infinite"></rect>
+        <line x1="60" y1="50" x2="80" y2="50" stroke="var(--navy)" stroke-width="2"></line>
+        <line x1="80" y1="35" x2="80" y2="65" stroke="var(--navy)" stroke-width="2"></line>
+        <line x1="90" y1="35" x2="90" y2="65" stroke="var(--navy)" stroke-width="2"></line>
+        <line x1="90" y1="50" x2="110" y2="50" stroke="var(--navy)" stroke-width="2"></line>
+        <polygon points="110,40 110,60 130,50" fill="var(--gold)" stroke="var(--navy)" stroke-width="2"></polygon>
+        <line x1="130" y1="40" x2="130" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+        <line x1="130" y1="50" x2="180" y2="50" stroke="var(--navy)" stroke-width="2"></line>
+      </svg>
+      <p style="margin-top: 20mm; font-size: 14pt; color: var(--navy); max-width: 80%">
+        كل دائرة إلكترونية في العالم — مهما بدت معقدة — هي مجرد توليفة ذكية من 7-8 عناصر أساسية. في هذا الباب نتعمق في كل عنصر، نفهم كيف يعمل، متى نختاره، وكيف نتجنب الأخطاء الشائعة.
+      </p>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 35%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 9: المقاومات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 9: المقاومات (Resistors) — أنواعها وتطبيقاتها</h1>
+          <div class="chapter-summary">العنصر الأبسط شكلاً، والأكثر استخداماً في كل دائرة على الإطلاق.</div>
+        </div>
+        <h2>تعريف عميق للمقاومة</h2>
+        <p>المقاومة عنصر سلبي (Passive) ثنائي الأطراف، وظيفته الأساسية إعاقة مرور التيار. نقول "سلبي" لأنه لا يضخم الإشارة ولا ينتج طاقة، بل يستهلكها فقط (يحولها إلى حرارة). المقاومات هي العنصر الأكثر شيوعاً في الإلكترونيات: ستجد عادة 100+ مقاومة في أي لوحة إلكترونية، بأكثر من نصف لوحة Arduino.</p>
+        <h2>الوظائف الرئيسية للمقاومة في الدوائر</h2>
+        <ol>
+          <li><strong>تحديد التيار (Current Limiting):</strong> منع تدفق تيار يدمر مكوناً حساساً مثل LED.</li>
+          <li><strong>تقسيم الجهد (Voltage Divider):</strong> الحصول على جزء محدد من جهد المصدر.</li>
+          <li><strong>السحب لأعلى/أسفل (Pull-up/Pull-down):</strong> ضبط حالة منطقية افتراضية لأرجل الميكروكنترولر.</li>
+          <li><strong>الانحياز (Biasing):</strong> ضبط نقطة عمل الترانزستور أو الـ Op-Amp.</li>
+          <li><strong>تحويل التيار إلى جهد:</strong> قراءة تيار حساس عبر قياس الجهد على مقاومة معروفة (Shunt).</li>
+          <li><strong>الإطفاء (Discharge):</strong> تفريغ شحنة المكثفات بأمان بعد فصل التغذية.</li>
+        </ol>
+        <h2>تصنيفات المقاومات الأساسية</h2>
+        <ul>
+          <li><strong>ثابتة (Fixed):</strong> قيمتها لا تتغير. الأكثر شيوعاً (90%+ من الاستخدامات).</li>
+          <li><strong>متغيرة (Variable):</strong> قيمتها تتغير يدوياً (Potentiometer) أو حسب مؤثر خارجي (LDR للضوء، Thermistor للحرارة).</li>
+          <li><strong>خاصة:</strong> Varistor (للحماية من زيادة الجهد)، Fusible (تعمل كفيوز).</li>
+        </ul>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 36%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>المقاومات الثابتة</span></div>
+      <div class="content-area">
+        <h2>أنواع المقاومات الثابتة (حسب طريقة الصنع)</h2>
+        <table>
+          <tbody><tr><th>النوع</th><th>الدقة</th><th>الضوضاء</th><th>الاستخدام الشائع</th></tr>
+          <tr><td>كربونية (Carbon Composition)</td><td>منخفضة (±5-20%)</td><td>عالية</td><td>قديمة، استخدامات عامة</td></tr>
+          <tr><td>فيلم كربوني (Carbon Film)</td><td>متوسطة (±5%)</td><td>متوسطة</td><td>استخدامات عامة، الأرخص</td></tr>
+          <tr><td>فيلم معدني (Metal Film)</td><td>عالية (±1%)</td><td>منخفضة</td><td>دوائر دقيقة وحساسة</td></tr>
+          <tr><td>سلكية (Wire-Wound)</td><td>عالية</td><td>منخفضة</td><td>قدرة عالية (5W+)</td></tr>
+          <tr><td>سطحية (SMD/Chip)</td><td>عالية (±1%)</td><td>منخفضة</td><td>الإلكترونيات الحديثة</td></tr>
+        </tbody></table>
+        <h2>اختيار قدرة المقاومة (Wattage)</h2>
+        <p>قدرة المقاومة تحدد كم من الحرارة يمكنها تبديدها بأمان. القيم الشائعة:</p>
+        <ul>
+          <li><strong>1/8 W</strong> — صغيرة جداً، للدوائر الرقمية الحساسة وSMD.</li>
+          <li><strong>1/4 W</strong> — الأكثر شيوعاً، تكفي لمعظم تطبيقات Arduino.</li>
+          <li><strong>1/2 W</strong> — للتطبيقات التي تحمل تياراً أكبر قليلاً.</li>
+          <li><strong>1 W، 2 W، 5 W</strong> — للقدرة العالية، تستخدم في مصادر التغذية والمحاكاة الحرارية.</li>
+        </ul>
+        <div class="box box-tip">
+          <div class="box-title">✓ نصيحة احترافية: قاعدة هامش الأمان</div>
+          <p>اختر دائماً مقاومة قدرتها <strong>ضعف</strong> القدرة المحسوبة. إذا حسبت 0.4W استخدم 1W على الأقل. هذا يضمن عمر طويل، حرارة منخفضة، وصمود في حالات الذروة.</p>
+        </div>
+        <h2>قيم المقاومات القياسية (E-series)</h2>
+        <p>المصنعون لا ينتجون كل قيمة ممكنة، بل قيماً قياسية موزعة لوغاريثمياً. أشهر السلاسل:</p>
+        <ul>
+          <li><strong>E12 (±10%):</strong> 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82.</li>
+          <li><strong>E24 (±5%):</strong> أكثر تفصيلاً، تتضمن قيم E12 + إضافات.</li>
+          <li><strong>E96 (±1%):</strong> لدوائر الدقة العالية.</li>
+        </ul>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 38%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>المقاومات المتغيرة</span></div>
+      <div class="content-area">
+        <h2>المقاومات المتغيرة يدوياً</h2>
+        <h3>1) المقاومة المتغيرة (Potentiometer - Pot)</h3>
+        <p>عنصر بـ 3 أطراف: طرفان للمقاومة الكاملة (المثبتة)، وطرف ثالث (Wiper - الكورس) ينزلق على شريط مقاوم. يستخدم لـ:</p>
+        <ul>
+          <li>التحكم بالصوت في مكبرات الصوت (Volume Knob).</li>
+          <li>التحكم بسطوع الإضاءة (Dimmer).</li>
+          <li>كحساس موضع زاوي.</li>
+          <li>كمدخل تماثلي لـ Arduino (مع ADC).</li>
+        </ul>
+        <div class="svg-container">
+          <svg width="350" height="120" viewBox="0 0 350 120">
+            <line x1="20" y1="80" x2="80" y2="80" stroke="var(--navy)" stroke-width="2"></line>
+            <polyline points="80,80 90,65 110,95 130,65 150,95 170,65 190,95 200,80" fill="none" stroke="var(--navy)" stroke-width="2"></polyline>
+            <line x1="200" y1="80" x2="260" y2="80" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="140" y1="80" x2="140" y2="40" stroke="var(--coral)" stroke-width="2"></line>
+            <polygon points="135,45 145,45 140,55" fill="var(--coral)"></polygon>
+            <text x="20" y="100" font-family="Cairo" font-size="11" fill="var(--navy)">طرف 1</text>
+            <text x="240" y="100" font-family="Cairo" font-size="11" fill="var(--navy)">طرف 2</text>
+            <text x="125" y="30" font-family="Cairo" font-size="11" fill="var(--coral)">Wiper</text>
+          </svg>
+        </div>
+        <h3>2) الريوستات (Rheostat)</h3>
+        <p>مقاومة متغيرة بطرفين فقط (يستخدم طرف من الـ Pot + الـ Wiper). تتحمل تيارات أكبر، تستخدم للتحكم المباشر في تيار حمل (مثل تنظيم سرعة محرك صغير).</p>
+        <h3>3) الـ Trimmer / Trimpot</h3>
+        <p>مقاومة متغيرة دقيقة وصغيرة، تُضبط مرة واحدة عند المعايرة بمفك صغير. تستخدم في معايرة الدوائر بدلاً من جعل المستخدم يتحكم بها.</p>
+        <h2>المقاومات الحساسة (Sensors-Resistors)</h2>
+        <table>
+          <tbody><tr><th>النوع</th><th>الرمز</th><th>المؤثر</th><th>التطبيق</th></tr>
+          <tr><td>LDR / Photoresistor</td><td>R مع سهمين داخلين</td><td>الضوء</td><td>إنارة شوارع تلقائية</td></tr>
+          <tr><td>Thermistor NTC</td><td>R مع T و−</td><td>الحرارة (تنخفض)</td><td>قياس درجة الحرارة</td></tr>
+          <tr><td>Thermistor PTC</td><td>R مع T و+</td><td>الحرارة (ترتفع)</td><td>حماية حرارية</td></tr>
+          <tr><td>Varistor (VDR/MOV)</td><td>R مع V</td><td>الجهد العالي</td><td>حماية من الصواعق</td></tr>
+          <tr><td>Strain Gauge</td><td>R خاص</td><td>الانفعال الميكانيكي</td><td>موازين، حساسات قوة</td></tr>
+        </tbody></table>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 40%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>مقسم الجهد</span></div>
+      <div class="content-area">
+        <h2>مقسم الجهد (Voltage Divider) — الدائرة الأهم في عالم المقاومات</h2>
+        <p>دائرة بسيطة ولكنها قوية للغاية: مقاومتان على التوالي بين الموجب والأرضي. الجهد عند نقطة منتصفهما يساوي جزءاً نسبياً من الجهد الكلي. هذه الدائرة هي:</p>
+        <ul>
+          <li>أساس قراءة كل حساس مقاوم في Arduino (LDR، Thermistor، حساس رطوبة).</li>
+          <li>طريقة لخفض الجهد لإشارات قياس.</li>
+          <li>أساس انحياز الترانزستورات.</li>
+        </ul>
+        <div class="box box-formula">
+          <div class="box-title">📐 معادلة مقسم الجهد</div>
+          <div class="formula-text">V_out = V_in × [ R2 / (R1 + R2) ]</div>
+        </div>
+        <div class="svg-container">
+          <svg width="220" height="240" viewBox="0 0 220 240">
+            <circle cx="50" cy="20" r="4" fill="var(--navy)"></circle>
+            <text x="20" y="25" font-family="Cairo" font-size="12" fill="var(--navy)">Vin</text>
+            <line x1="50" y1="20" x2="100" y2="20" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="100" y1="20" x2="100" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <polyline points="100,60 90,70 110,90 90,110 110,130 100,140" fill="none" stroke="var(--navy)" stroke-width="2"></polyline>
+            <text x="120" y="100" font-family="Cairo" font-size="13" fill="var(--coral)" font-weight="bold">R1</text>
+            <line x1="100" y1="140" x2="100" y2="160" stroke="var(--navy)" stroke-width="2"></line>
+            <circle cx="100" cy="160" r="4" fill="var(--coral)"></circle>
+            <text x="115" y="165" font-family="Cairo" font-size="12" fill="var(--coral)" font-weight="bold">Vout</text>
+            <line x1="100" y1="160" x2="100" y2="170" stroke="var(--navy)" stroke-width="2"></line>
+            <polyline points="100,170 90,180 110,200 90,220 110,225" fill="none" stroke="var(--navy)" stroke-width="2"></polyline>
+            <text x="120" y="200" font-family="Cairo" font-size="13" fill="var(--teal)" font-weight="bold">R2</text>
+            <line x1="100" y1="225" x2="100" y2="235" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="80" y1="235" x2="120" y2="235" stroke="var(--navy)" stroke-width="2"></line>
+          </svg>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال محلول</div>
+          <p>Vin = 12V، نريد Vout = 5V. اخترنا R2 = 5kΩ. ما قيمة R1؟</p>
+          <p>5 = 12 × [5k / (R1 + 5k)] → 5(R1 + 5k) = 60k → 5R1 = 35k → <strong>R1 = 7kΩ</strong></p>
+        </div>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ قيد مهم</div>
+          <p>مقسم الجهد لا يصلح كمصدر تغذية! إذا سحب الحمل تياراً يقترب من تيار المقسم، سينهار الجهد. استخدمه فقط لأخذ قراءة (تيار قراءة ضئيل جداً).</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 42%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 10: المكثفات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 10: المكثفات (Capacitors)</h1>
+          <div class="chapter-summary">عناصر تخزين الطاقة الذكية، وأرواح الفلاتر والمؤقتات.</div>
+        </div>
+        <h2>تركيب المكثف</h2>
+        <p>المكثف يتكون من <strong>لوحين موصلين</strong> (Plates) متوازيين، يفصل بينهما <strong>مادة عازلة (Dielectric)</strong> مثل الهواء أو الورق أو السيراميك أو محلول كيميائي. عند تطبيق جهد على اللوحين، تتجمع شحنات موجبة على لوح وسالبة على الآخر، فيخزن المكثف طاقة في صورة مجال كهربائي.</p>
+        <div class="svg-container">
+          <svg width="400" height="160" viewBox="0 0 400 160">
+            <line x1="40" y1="80" x2="160" y2="80" stroke="var(--navy)" stroke-width="3"></line>
+            <rect x="160" y="40" width="8" height="80" fill="var(--coral)"></rect>
+            <rect x="180" y="40" width="8" height="80" fill="var(--teal)"></rect>
+            <line x1="188" y1="80" x2="320" y2="80" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="160" y="30" font-family="Cairo" font-size="11" fill="var(--coral)" text-anchor="end" font-weight="bold">لوح موجب +</text>
+            <text x="200" y="30" font-family="Cairo" font-size="11" fill="var(--teal)" font-weight="bold">لوح سالب −</text>
+            <text x="174" y="140" font-family="Tajawal" font-size="10" fill="#666" text-anchor="middle">مادة عازلة</text>
+            <g style="animation: pulse 2s infinite">
+              <text x="155" y="60" font-family="Arial" font-size="10" fill="var(--coral)">+</text>
+              <text x="155" y="75" font-family="Arial" font-size="10" fill="var(--coral)">+</text>
+              <text x="155" y="90" font-family="Arial" font-size="10" fill="var(--coral)">+</text>
+              <text x="155" y="105" font-family="Arial" font-size="10" fill="var(--coral)">+</text>
+              <text x="195" y="60" font-family="Arial" font-size="10" fill="var(--teal)">−</text>
+              <text x="195" y="75" font-family="Arial" font-size="10" fill="var(--teal)">−</text>
+              <text x="195" y="90" font-family="Arial" font-size="10" fill="var(--teal)">−</text>
+              <text x="195" y="105" font-family="Arial" font-size="10" fill="var(--teal)">−</text>
+            </g>
+          </svg>
+        </div>
+        <h2>وحدة قياس السعة</h2>
+        <p>تقاس سعة المكثف بـ <strong>الفاراد (Farad - F)</strong>، لكنها وحدة ضخمة، فنستخدم في الواقع:</p>
+        <ul>
+          <li>μF (مايكروفاراد) = 10⁻⁶ F → للتنعيم وتمرير الإشارات.</li>
+          <li>nF (نانوفاراد) = 10⁻⁹ F → للفلاتر والتقاء الترددات.</li>
+          <li>pF (بيكوفاراد) = 10⁻¹² F → للترددات العالية والمذبذبات.</li>
+        </ul>
+        <div class="box box-formula">
+          <div class="box-title">📐 شحنة المكثف</div>
+          <div class="formula-text">Q = C × V</div>
+          <p>حيث Q = الشحنة بالكولوم، C = السعة بالفاراد، V = الجهد بالفولت.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 44%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>أنواع المكثفات</span></div>
+      <div class="content-area">
+        <h2>أنواع المكثفات وخصائصها</h2>
+        <table>
+          <tbody><tr><th>النوع</th><th>الاستقطاب</th><th>نطاق السعة</th><th>الاستخدام</th></tr>
+          <tr><td>إلكتروليتية (Electrolytic)</td><td>قطبية ✓</td><td>1μF - 10000μF</td><td>تنعيم مصادر التغذية، فلترة</td></tr>
+          <tr><td>سيراميك (Ceramic)</td><td>غير قطبي</td><td>1pF - 1μF</td><td>تجاوز ضوضاء قرب ICs</td></tr>
+          <tr><td>تانتالوم (Tantalum)</td><td>قطبية ✓</td><td>0.1μF - 1000μF</td><td>دوائر دقيقة، مساحة صغيرة</td></tr>
+          <tr><td>ميكا (Mica)</td><td>غير قطبي</td><td>1pF - 0.1μF</td><td>ترددات عالية، RF</td></tr>
+          <tr><td>بوليستر (Polyester)</td><td>غير قطبي</td><td>1nF - 10μF</td><td>دوائر AC، فلاتر صوت</td></tr>
+          <tr><td>متغيرة (Variable)</td><td>غير قطبي</td><td>5pF - 500pF</td><td>دوائر ضبط الراديو</td></tr>
+          <tr><td>سوبر كاباسيتر</td><td>قطبية ✓</td><td>0.1F - 100F</td><td>تخزين طاقة كبدائل بطاريات</td></tr>
+        </tbody></table>
+        <h2>وظائف المكثف في الدوائر</h2>
+        <ol>
+          <li><strong>التنعيم (Smoothing):</strong> بعد قنطرة التقويم لإزالة التموج.</li>
+          <li><strong>التجاوز (Bypass / Decoupling):</strong> 100nF قرب كل IC لإزالة الضوضاء.</li>
+          <li><strong>الربط (Coupling):</strong> تمرير AC مع حجب DC بين مرحلتين.</li>
+          <li><strong>المؤقت (Timing):</strong> مع مقاومة في دوائر RC والمؤقت 555.</li>
+          <li><strong>الفلترة (Filtering):</strong> فصل ترددات معينة.</li>
+          <li><strong>تخزين الطاقة:</strong> Flash الكاميرا، فلاش، انطلاق المحركات.</li>
+        </ol>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ القطبية والجهد</div>
+          <p>لا تعكس قطبية المكثفات الإلكتروليتية أبداً، ولا تتجاوز جهدها الأقصى. القاعدة الذهبية: اختر مكثفاً جهده ضعف جهد الدائرة. لدائرة 12V استخدم 25V أو 35V.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 45%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>دوائر RC</span></div>
+      <div class="content-area">
+        <h2>ثابت الزمن (Time Constant) τ</h2>
+        <p>عند توصيل مكثف بمقاومة وبطارية، لا يشحن المكثف فوراً، بل بشكل تدريجي يتبع منحنى أسي. السرعة تعتمد على ضرب R × C:</p>
+        <div class="box box-formula">
+          <div class="box-title">📐 ثابت زمن دائرة RC</div>
+          <div class="formula-text">τ = R × C</div>
+          <p>τ بالثواني، R بالأوم، C بالفاراد.</p>
+        </div>
+        <p>قواعد عملية:</p>
+        <ul>
+          <li>بعد زمن τ، يصل المكثف إلى 63% من الجهد المطبق.</li>
+          <li>بعد 2τ، يصل إلى 86%.</li>
+          <li>بعد 5τ، يعتبر مشحوناً بالكامل (99.3%).</li>
+        </ul>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال محلول</div>
+          <p>R = 10kΩ، C = 100μF. τ = 10000 × 0.0001 = 1 ثانية. بعد 5 ثوانٍ يكون المكثف مشحوناً بالكامل.</p>
+        </div>
+        <h2>توصيل المكثفات على التوالي والتوازي</h2>
+        <div class="box box-formula">
+          <div class="box-title">📐 المعادلات (عكس المقاومات!)</div>
+          <div class="formula-text">على التوالي: 1/C_total = 1/C1 + 1/C2 + ...<br>على التوازي: C_total = C1 + C2 + C3 + ...</div>
+        </div>
+        <h2>المرشح RC (Low-Pass Filter)</h2>
+        <p>عندما توصل R ثم C على التوالي، وتأخذ الخرج عند نقطة المنتصف (قبل المكثف)، تحصل على مرشح ترددات منخفضة: يمرر الترددات المنخفضة (DC وأقل من تردد القطع) ويحجب الترددات العالية (تذهب إلى الأرض عبر المكثف).</p>
+        <div class="box box-formula">
+          <div class="box-title">📐 تردد القطع</div>
+          <div class="formula-text">f_c = 1 / (2π × R × C)</div>
+        </div>
+        <p>تطبيقات: إزالة الضوضاء العالية من إشارة صوت، إنشاء PWM ناعم، تنعيم خرج DAC.</p>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 47%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 11: الملفات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 11: الملفات والمحاثات (Inductors)</h1>
+          <div class="chapter-summary">العنصر الذي يخزن الطاقة في مجال مغناطيسي.</div>
+        </div>
+        <h2>مفهوم الحث الذاتي (Self Inductance)</h2>
+        <p>الملف ببساطة هو سلك ملفوف بشكل حلزوني. عند مرور تيار في السلك، يتولد حوله مجال مغناطيسي. وإذا تغير التيار، يتغير المجال، فيولد <strong>قوة دافعة كهربائية عكسية</strong> (Back EMF) تعارض هذا التغير. هذه الخاصية تسمى <strong>الحث الذاتي</strong>.</p>
+        <p>ببساطة: <strong>المكثف يقاوم تغير الجهد، والملف يقاوم تغير التيار.</strong></p>
+        <h2>وحدة المحاثة</h2>
+        <p>تقاس المحاثة بـ <strong>الهنري (Henry - H)</strong>. الوحدات الأكثر شيوعاً: mH (مللي هنري) و μH (مايكرو هنري).</p>
+        <div class="svg-container">
+          <svg width="400" height="120" viewBox="0 0 400 120">
+            <line x1="20" y1="60" x2="80" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <path d="M 80 60 q 10 -25 20 0 t 20 0 t 20 0 t 20 0 t 20 0 t 20 0" fill="none" stroke="var(--navy)" stroke-width="2"></path>
+            <line x1="200" y1="60" x2="260" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <text x="140" y="95" font-family="Cairo" font-size="12" fill="var(--navy)" text-anchor="middle">ملف هوائي (Air Core)</text>
+            <line x1="280" y1="60" x2="320" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <path d="M 320 60 q 10 -25 20 0 t 20 0 t 20 0" fill="none" stroke="var(--navy)" stroke-width="2"></path>
+            <line x1="380" y1="60" x2="395" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="320" y1="40" x2="380" y2="40" stroke="var(--navy)" stroke-width="1"></line>
+            <line x1="320" y1="44" x2="380" y2="44" stroke="var(--navy)" stroke-width="1"></line>
+          </svg>
+        </div>
+        <h2>أنواع الملفات حسب القلب</h2>
+        <ul>
+          <li><strong>هوائي (Air Core):</strong> دون قلب، محاثة صغيرة، RF.</li>
+          <li><strong>قلب حديدي (Iron Core):</strong> محاثة كبيرة، ترددات منخفضة (50/60Hz).</li>
+          <li><strong>قلب فيرايت (Ferrite):</strong> محاثة عالية مع خسائر منخفضة، وحدات تبديل وSMPS.</li>
+          <li><strong>قلب توروكسي (Toroid):</strong> شكل حلقي، خسائر إشعاعية منخفضة جداً.</li>
+        </ul>
+        <div class="box box-formula">
+          <div class="box-title">📐 الممانعة الحثية (Inductive Reactance)</div>
+          <div class="formula-text">X_L = 2π × f × L</div>
+          <p>كلما زاد التردد، زادت ممانعة الملف. عند التيار المستمر (f=0)، الملف يتصرف كسلك عادي.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 49%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>المحولات</span></div>
+      <div class="content-area">
+        <h2>المحولات (Transformers) — التطبيق الأهم للملفات</h2>
+        <p>المحول جهاز يحول جهداً متردداً (AC) من مستوى لآخر دون تغيير التردد. يتكون من ملفين (ابتدائي وثانوي) ملفوفين على قلب حديدي مشترك. الفكرة:</p>
+        <ol>
+          <li>الملف الابتدائي (Primary) يستقبل الجهد الداخل ويولد مجالاً مغناطيسياً متغيراً.</li>
+          <li>هذا المجال يعبر القلب الحديدي إلى الملف الثانوي (Secondary).</li>
+          <li>المجال المتغير يولد جهداً في الثانوي حسب نسبة عدد اللفات.</li>
+        </ol>
+        <div class="box box-formula">
+          <div class="box-title">📐 معادلة المحول</div>
+          <div class="formula-text">Vp / Vs = Np / Ns = Is / Ip</div>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال: محول خافض</div>
+          <p>محول من 220V إلى 12V. ما نسبة اللفات؟<br>Np/Ns = 220/12 = 18.3 → نسبة لفات تقريبية <strong>18:1</strong>.</p>
+          <p>إذا كان الحمل يسحب 1A عند 12V، التيار في الابتدائي = 1/18.3 ≈ 55mA (متجاهلين الكفاءة).</p>
+        </div>
+        <h2>أنواع المحولات</h2>
+        <ul>
+          <li><strong>خافض (Step-Down):</strong> Np &gt; Ns، يخفض الجهد ويزيد التيار.</li>
+          <li><strong>رافع (Step-Up):</strong> Np &lt; Ns، يرفع الجهد (مثل محولات النيون والبلازما).</li>
+          <li><strong>عازل (Isolation):</strong> Np = Ns، نفس الجهد لكن يعزل دائرتين كهربائياً (للأمان).</li>
+          <li><strong>متعدد الأطراف (Multi-tap):</strong> له عدة خرجات بقيم مختلفة.</li>
+          <li><strong>توروكسي (Toroidal):</strong> أعلى كفاءة، ضوضاء أقل، أصغر حجماً.</li>
+        </ul>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ تحذير</div>
+          <p>المحولات تعمل فقط مع التيار المتردد (AC). لو وصلت محولاً بمصدر DC ستحترق ملفاته فوراً لأنه لا يوجد مجال متغير، فالملف يصبح كأنه قصر دائرة.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 51%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 12: الثنائيات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 12: الثنائيات (Diodes)</h1>
+          <div class="chapter-summary">أبسط عنصر شبه موصل، وأساس عالم الإلكترونيات الحديث.</div>
+        </div>
+        <h2>وصلة PN — قلب أشباه الموصلات</h2>
+        <p>الثنائي عبارة عن قطعة سيليكون مقسمة إلى منطقتين:</p>
+        <ul>
+          <li><strong>منطقة P:</strong> مطعمة بمادة تجعلها فقيرة بالإلكترونات (لها فجوات موجبة Holes).</li>
+          <li><strong>منطقة N:</strong> مطعمة بمادة تجعلها غنية بالإلكترونات الحرة.</li>
+        </ul>
+        <p>عند تلامس المنطقتين، تتكون <strong>منطقة الاستنزاف (Depletion Region)</strong> التي تمنع مرور التيار طبيعياً. لكي يمر التيار، نحتاج لتطبيق جهد كافٍ لكسر هذا الحاجز.</p>
+        <div class="svg-container">
+          <svg width="400" height="100" viewBox="0 0 400 100">
+            <line x1="20" y1="50" x2="100" y2="50" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="40" y="40" font-family="Cairo" font-size="11" fill="var(--navy)" font-weight="bold">A (أنود)</text>
+            <polygon points="100,30 100,70 140,50" fill="var(--gold)" stroke="var(--navy)" stroke-width="2"></polygon>
+            <line x1="140" y1="30" x2="140" y2="70" stroke="var(--navy)" stroke-width="3"></line>
+            <line x1="140" y1="50" x2="240" y2="50" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="180" y="40" font-family="Cairo" font-size="11" fill="var(--navy)" font-weight="bold">K (كاثود)</text>
+            <text x="120" y="90" font-family="Tajawal" font-size="11" fill="#666">→ اتجاه التيار المسموح</text>
+          </svg>
+        </div>
+        <h2>الانحياز الأمامي والعكسي</h2>
+        <table>
+          <tbody><tr><th>الحالة</th><th>التوصيل</th><th>السلوك</th><th>جهد العتبة</th></tr>
+          <tr><td>أمامي (Forward)</td><td>+ إلى A، − إلى K</td><td>يمرر التيار</td><td>0.7V للسيليكون</td></tr>
+          <tr><td>عكسي (Reverse)</td><td>− إلى A، + إلى K</td><td>يمنع التيار</td><td>—</td></tr>
+        </tbody></table>
+        <p>إذا تجاوز الجهد العكسي قيمة <strong>جهد الانهيار (Breakdown Voltage)</strong>، ينهار الثنائي (في الثنائيات العادية: ينفجر؛ في زينر: يعمل بأمان).</p>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 53%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>أنواع الثنائيات</span></div>
+      <div class="content-area">
+        <h2>أنواع الثنائيات</h2>
+        <h3>1) ثنائيات التقويم (Rectifier Diodes) — سلسلة 1N400X</h3>
+        <p>الأكثر شيوعاً، مستخدمة في تحويل AC إلى DC. أرقام مشهورة:</p>
+        <ul>
+          <li>1N4001 → 50V / 1A</li>
+          <li>1N4007 → 1000V / 1A (الأكثر شيوعاً، يكفي لمعظم التطبيقات)</li>
+          <li>1N5408 → 1000V / 3A</li>
+        </ul>
+        <h3>2) ثنائي زينر (Zener Diode)</h3>
+        <p>مصمم خصيصاً للعمل في منطقة الانهيار العكسي بأمان، عند جهد محدد دقيق (Vz). يستخدم لـ <strong>تثبيت الجهد (Voltage Regulation)</strong> أو الحماية من زيادة الجهد. أرقام: 1N4733 (5.1V)، 1N4742 (12V).</p>
+        <h3>3) الثنائي الباعث للضوء (LED)</h3>
+        <p>يصدر ضوءاً عند مرور التيار في الانحياز الأمامي. يجب أن توضع معه مقاومة على التوالي لتحديد التيار (وإلا سيحترق فوراً).</p>
+        <table>
+          <tbody><tr><th>اللون</th><th>جهد التشغيل (V_F)</th><th>المادة</th></tr>
+          <tr><td>أحمر</td><td>1.7 - 2.0 V</td><td>GaAsP</td></tr>
+          <tr><td>أصفر</td><td>2.0 - 2.2 V</td><td>AlGaInP</td></tr>
+          <tr><td>أخضر</td><td>2.2 - 3.5 V</td><td>InGaN</td></tr>
+          <tr><td>أزرق</td><td>3.0 - 3.5 V</td><td>InGaN</td></tr>
+          <tr><td>أبيض</td><td>3.0 - 3.4 V</td><td>InGaN + Phosphor</td></tr>
+        </tbody></table>
+        <h3>4) ثنائي شوتكي (Schottky)</h3>
+        <p>سرعة تبديل عالية جداً، جهد عتبة منخفض (0.2-0.3V بدلاً من 0.7V). يستخدم في الترددات العالية ومصادر التغذية SMPS. أمثلة: 1N5817, 1N5819.</p>
+        <h3>5) ثنائي الفاراكتور (Varactor)</h3>
+        <p>سعته تتغير مع الجهد العكسي. يستخدم كمكثف متغير إلكترونياً في FM وضبط الراديو.</p>
+        <h3>6) الفوتو ثنائي (Photodiode)</h3>
+        <p>يولد تياراً عند سقوط الضوء عليه. أساس الكاميرات والخلايا الشمسية.</p>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال: حساب مقاومة LED</div>
+          <p>LED أحمر (V_F = 2V، I = 20mA) من بطارية 9V:<br>R = (9 - 2) / 0.02 = <strong>350Ω</strong> (أقرب قياسي 330Ω أو 360Ω).</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 55%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>دوائر التقويم</span></div>
+      <div class="content-area">
+        <h2>دوائر التقويم (Rectification) — تحويل AC إلى DC</h2>
+        <h3>1) التقويم نصف الموجة (Half-Wave Rectifier)</h3>
+        <p>يستخدم ثنائياً واحداً فقط. يمرر النصف الموجب من موجة AC ويحجب النصف السالب. كفاءة منخفضة (40.6%) وتموج عالٍ. يستخدم نادراً في التطبيقات البسيطة جداً.</p>
+        <h3>2) التقويم موجة كاملة بالقنطرة (Bridge Rectifier)</h3>
+        <p>أهم دائرة تقويم وأكثرها استخداماً. تستخدم 4 ثنائيات لتحويل كلا نصفي الموجة. كفاءة عالية (81.2%)، تموج أقل، خرج DC شبه نقي بعد المكثف.</p>
+        <div class="svg-container">
+          <svg width="400" height="220" viewBox="0 0 400 220">
+            <text x="20" y="115" font-family="Cairo" font-size="13" fill="var(--navy)" font-weight="bold">AC~</text>
+            <circle cx="60" cy="110" r="3" fill="var(--navy)"></circle>
+            <line x1="60" y1="110" x2="120" y2="110" stroke="var(--navy)" stroke-width="2"></line>
+            <polygon points="150,60 130,80 170,80" fill="var(--gold)" stroke="var(--navy)"></polygon>
+            <line x1="130" y1="60" x2="170" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="120" y1="110" x2="150" y2="110" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="150" y1="80" x2="150" y2="110" stroke="var(--navy)" stroke-width="2"></line>
+            <polygon points="150,140 130,160 170,160" fill="var(--gold)" stroke="var(--navy)"></polygon>
+            <line x1="130" y1="140" x2="170" y2="140" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="150" y1="110" x2="150" y2="140" stroke="var(--navy)" stroke-width="2"></line>
+            <polygon points="240,60 220,80 260,80" fill="var(--gold)" stroke="var(--navy)"></polygon>
+            <line x1="220" y1="60" x2="260" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="240" y1="80" x2="240" y2="110" stroke="var(--navy)" stroke-width="2"></line>
+            <polygon points="240,140 220,160 260,160" fill="var(--gold)" stroke="var(--navy)"></polygon>
+            <line x1="220" y1="140" x2="260" y2="140" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="240" y1="110" x2="240" y2="140" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="240" y1="110" x2="260" y2="110" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="150" y1="60" x2="240" y2="60" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="150" y1="160" x2="240" y2="160" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="195" y1="60" x2="195" y2="40" stroke="var(--coral)" stroke-width="2"></line>
+            <text x="195" y="30" font-family="Arial" font-size="13" fill="var(--coral)" text-anchor="middle" font-weight="bold">+ DC</text>
+            <line x1="195" y1="160" x2="195" y2="180" stroke="var(--teal)" stroke-width="2"></line>
+            <text x="195" y="195" font-family="Arial" font-size="13" fill="var(--teal)" text-anchor="middle" font-weight="bold">− GND</text>
+          </svg>
+        </div>
+        <h3>تنعيم الخرج بالمكثف</h3>
+        <p>خرج القنطرة DC نابض. لتنعيمه نضع مكثفاً كبيراً (1000μF أو أكثر) بالتوازي مع الحمل. المكثف يشحن أثناء الذروة ويفرغ في الحوض، فينعم الجهد إلى DC شبه ثابت.</p>
+        <div class="box box-tip">
+          <div class="box-title">✓ نصيحة احترافية</div>
+          <p>القاعدة العملية لاختيار مكثف التنعيم: 1000μF لكل 1A من تيار الحمل. لمصدر 5V/2A استخدم 2200μF أو 3300μF.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    
+    
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 57%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 13: الترانزستورات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 13: الترانزستورات (BJT &amp; FET)</h1>
+          <div class="chapter-summary">أهم اختراع في القرن العشرين — عصب الحضارة الرقمية.</div>
+        </div>
+        <h2>قصة الترانزستور</h2>
+        <p>اخترع الترانزستور عام 1947 في مختبرات Bell على يد <strong>شوكلي، باردين، براتين</strong>، الذين فازوا بجائزة نوبل في الفيزياء عام 1956. هذا الاختراع غيّر العالم: من حواسيب بحجم الغرف إلى الهواتف الذكية في جيوبنا. معالج الكمبيوتر اليوم يحتوي على <strong>عشرات المليارات</strong> من الترانزستورات الدقيقة (نموذج Apple M1 يحوي 16 مليار).</p>
+        <h2>وظيفتان رئيسيتان</h2>
+        <ol>
+          <li><strong>التضخيم (Amplification):</strong> أخذ إشارة ضعيفة (مثل الميكروفون) وإنتاج إشارة أقوى منها بعدة أضعاف.</li>
+          <li><strong>التبديل (Switching):</strong> العمل كمفتاح يُفتح ويُغلق إلكترونياً (لا حركة ميكانيكية)، أساس كل البوابات المنطقية والمعالجات.</li>
+        </ol>
+        <h2>الترانزستور ثنائي الوصلة (BJT)</h2>
+        <p>Bipolar Junction Transistor يتكون من 3 طبقات أشباه موصلات. النوعان:</p>
+        <ul>
+          <li><strong>NPN:</strong> طبقة P بين طبقتي N. التيار يدخل من المجمع (C) والقاعدة (B) ويخرج من الباعث (E). الأكثر شيوعاً.</li>
+          <li><strong>PNP:</strong> طبقة N بين طبقتي P. التيار يدخل من الباعث (E) ويخرج من القاعدة والمجمع.</li>
+        </ul>
+        <h3>الأطراف الثلاثة</h3>
+        <ul>
+          <li><strong>القاعدة (Base - B):</strong> طرف التحكم (تيار صغير).</li>
+          <li><strong>المجمع (Collector - C):</strong> طرف التيار الأكبر.</li>
+          <li><strong>الباعث (Emitter - E):</strong> طرف الخروج المشترك.</li>
+        </ul>
+        <div class="box box-info">
+          <div class="box-title">💡 الفكرة الجوهرية</div>
+          <p>تيار صغير في القاعدة يتحكم في تيار كبير في المجمع. كأن صنبوراً صغيراً يفتح أنبوباً ضخماً.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 59%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>عمل BJT</span></div>
+      <div class="content-area">
+        <div class="svg-container">
+          <svg width="400" height="200" viewBox="0 0 400 200">
+            <text x="100" y="20" font-family="Cairo" font-size="13" fill="var(--navy)" text-anchor="middle" font-weight="bold">NPN</text>
+            <circle cx="100" cy="100" r="40" fill="none" stroke="var(--navy)" stroke-width="2"></circle>
+            <line x1="40" y1="100" x2="80" y2="100" stroke="var(--navy)" stroke-width="3"></line>
+            <line x1="80" y1="80" x2="80" y2="120" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="30" y="105" font-family="Cairo" font-size="13" fill="var(--navy)">B</text>
+            <line x1="80" y1="85" x2="125" y2="55" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="125" y1="55" x2="125" y2="30" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="135" y="35" font-family="Cairo" font-size="13" fill="var(--navy)">C</text>
+            <line x1="80" y1="115" x2="125" y2="145" stroke="var(--navy)" stroke-width="2"></line>
+            <polygon points="115,135 125,145 110,143" fill="var(--navy)"></polygon>
+            <line x1="125" y1="145" x2="125" y2="170" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="135" y="170" font-family="Cairo" font-size="13" fill="var(--navy)">E</text>
+            <text x="300" y="20" font-family="Cairo" font-size="13" fill="var(--navy)" text-anchor="middle" font-weight="bold">PNP</text>
+            <circle cx="300" cy="100" r="40" fill="none" stroke="var(--navy)" stroke-width="2"></circle>
+            <line x1="240" y1="100" x2="280" y2="100" stroke="var(--navy)" stroke-width="3"></line>
+            <line x1="280" y1="80" x2="280" y2="120" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="225" y="105" font-family="Cairo" font-size="13" fill="var(--navy)">B</text>
+            <line x1="280" y1="85" x2="325" y2="55" stroke="var(--navy)" stroke-width="2"></line>
+            <line x1="325" y1="55" x2="325" y2="30" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="335" y="35" font-family="Cairo" font-size="13" fill="var(--navy)">C</text>
+            <line x1="280" y1="115" x2="325" y2="145" stroke="var(--navy)" stroke-width="2"></line>
+            <polygon points="290,118 280,108 300,108" fill="var(--navy)"></polygon>
+            <line x1="325" y1="145" x2="325" y2="170" stroke="var(--navy)" stroke-width="3"></line>
+            <text x="335" y="170" font-family="Cairo" font-size="13" fill="var(--navy)">E</text>
+          </svg>
+        </div>
+        <p style="text-align:center;font-style:italic;color:#666;font-size:10pt">السهم في الباعث يحدد النوع. NPN: السهم خارج (Not Pointing iN). PNP: السهم داخل.</p>
+        <h2>المعادلات الأساسية</h2>
+        <div class="box box-formula">
+          <div class="box-title">📐 معادلات الترانزستور</div>
+          <div class="formula-text">I_E = I_C + I_B<br>β = h_FE = I_C / I_B<br>I_C ≈ β × I_B</div>
+        </div>
+        <p>β (بيتا) هو معامل التضخيم. مثلاً ترانزستور BC547 له β ≈ 200، يعني تيار قاعدة 1mA يتحكم بتيار مجمع 200mA.</p>
+        <h2>مناطق التشغيل</h2>
+        <table>
+          <tbody><tr><th>المنطقة</th><th>وصلة BE</th><th>وصلة BC</th><th>الاستخدام</th></tr>
+          <tr><td>القطع (Cutoff)</td><td>عكسي</td><td>عكسي</td><td>OFF (مفتاح مفتوح)</td></tr>
+          <tr><td>النشطة (Active)</td><td>أمامي</td><td>عكسي</td><td>التضخيم الخطي</td></tr>
+          <tr><td>التشبع (Saturation)</td><td>أمامي</td><td>أمامي</td><td>ON (مفتاح مغلق)</td></tr>
+        </tbody></table>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 61%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الترانزستور كمفتاح</span></div>
+      <div class="content-area">
+        <h2>الترانزستور كمفتاح إلكتروني (Switch)</h2>
+        <p>أهم تطبيق للترانزستور في عالم Arduino والميكروكنترولر. خرج الميكروكنترولر يقدم 5V بتيار ضعيف (40mA كحد أقصى). لتشغيل ريليه أو موتور أو شريط LED، نحتاج لتيار أكبر، فيكون الترانزستور هو الحل.</p>
+        <p><strong>طريقة العمل:</strong></p>
+        <ul>
+          <li>عندما تكون إشارة الميكروكنترولر = HIGH (5V): الترانزستور يدخل التشبع، فيتصرف كسلك مغلق بين C و E، فيشغل الحمل.</li>
+          <li>عندما تكون الإشارة = LOW (0V): الترانزستور في القطع، فيتصرف كسلك مفتوح، فيُفصل الحمل.</li>
+        </ul>
+        <div class="box box-formula">
+          <div class="box-title">📐 حساب مقاومة القاعدة (R_B)</div>
+          <div class="formula-text">R_B = (V_in − 0.7) × β / (k × I_C)</div>
+          <p>حيث k = عامل القيادة الزائدة (Overdrive)، عادة 5-10 لضمان التشبع.</p>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال: تشغيل ريليه 100mA من Arduino</div>
+          <p>I_C = 100mA، β = 200 (BC547)، V_in = 5V، k = 5:<br>I_B = I_C × k / β = 100 × 5 / 200 = 2.5mA<br>R_B = (5 - 0.7) / 0.0025 = <strong>1720Ω → اختر 1.5kΩ</strong></p>
+        </div>
+        <h2>ترانزستورات شهيرة وخصائصها</h2>
+        <table>
+          <tbody><tr><th>الرقم</th><th>النوع</th><th>I_C max</th><th>V_CEO max</th><th>β</th><th>الاستخدام</th></tr>
+          <tr><td>BC547</td><td>NPN</td><td>100mA</td><td>45V</td><td>200</td><td>أحمال صغيرة، تضخيم</td></tr>
+          <tr><td>2N2222</td><td>NPN</td><td>800mA</td><td>40V</td><td>100</td><td>تبديل عام</td></tr>
+          <tr><td>2N3904</td><td>NPN</td><td>200mA</td><td>40V</td><td>300</td><td>إشارات عامة</td></tr>
+          <tr><td>TIP120</td><td>دارلنجتون NPN</td><td>5A</td><td>60V</td><td>1000+</td><td>محركات وأحمال كبيرة</td></tr>
+          <tr><td>BC557</td><td>PNP</td><td>100mA</td><td>45V</td><td>200</td><td>دارة High-Side Switch</td></tr>
+        </tbody></table>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ ضرورة ثنائي الحماية (Flyback Diode)</div>
+          <p>عند تشغيل ريليه أو موتور بترانزستور، ضع دائماً ثنائي 1N4007 معكوساً بالتوازي مع الملف. عند فصل التيار، يولد الملف نبضة عكسية تصل لمئات الفولتات قد تدمر الترانزستور فوراً!</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 63%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>FET و MOSFET</span></div>
+      <div class="content-area">
+        <h2>ترانزستور تأثير المجال (FET)</h2>
+        <p>Field Effect Transistor يختلف جوهرياً عن BJT: <strong>يتحكم بالتيار عبر الجهد (وليس التيار)</strong>. وله ممانعة دخل عالية جداً (تيرا أوم!) فلا يحمل المصدر المتصل به. هذا يجعله الخيار الأفضل لقراءة حساسات الجهد العالي والميكروكنترولر.</p>
+        <h2>أطراف الـ FET</h2>
+        <ul>
+          <li><strong>البوابة (Gate - G):</strong> طرف التحكم (يقابل B في BJT).</li>
+          <li><strong>المنبع (Source - S):</strong> مصدر حاملات الشحنة (يقابل E).</li>
+          <li><strong>المصرف (Drain - D):</strong> مكان خروج الشحنات (يقابل C).</li>
+        </ul>
+        <h2>JFET — ترانزستور تأثير المجال ذو الوصلة</h2>
+        <p>قناة من النوع N أو P توصل المنبع بالمصرف. تطبيق جهد عكسي على البوابة يضيق القناة ويقلل التيار. <strong>يعمل افتراضياً في وضع التوصيل (Normally On)</strong> — وهذا فريد من نوعه.</p>
+        <h2>MOSFET — الأهم اليوم</h2>
+        <p>Metal-Oxide-Semiconductor FET. أهم نوع من FET وأكثرها استخداماً في كل شيء حديث — من المعالجات (مليارات MOSFETs) إلى مصادر التغذية والـ Inverters. الفرق الجوهري: <strong>البوابة معزولة كهربائياً عن القناة</strong> بطبقة رقيقة جداً من ثاني أكسيد السيليكون (SiO₂)، فتيار البوابة = صفر تقريباً.</p>
+        <h3>أنواع MOSFET</h3>
+        <ul>
+          <li><strong>وضع التحسين (Enhancement Mode):</strong> القناة لا توجد افتراضياً، يحتاج جهداً لإنشائها. <strong>Normally Off</strong>. الأكثر شيوعاً اليوم.</li>
+          <li><strong>وضع الإفقار (Depletion Mode):</strong> القناة موجودة افتراضياً، الجهد يفقرها. Normally On.</li>
+          <li><strong>N-Channel و P-Channel:</strong> اعتماداً على نوع المادة.</li>
+        </ul>
+        <h2>مقارنة BJT و MOSFET</h2>
+        <table>
+          <tbody><tr><th>الخاصية</th><th>BJT</th><th>MOSFET</th></tr>
+          <tr><td>التحكم</td><td>تيار I_B</td><td>جهد V_GS</td></tr>
+          <tr><td>ممانعة الدخل</td><td>منخفضة (kΩ)</td><td>عالية جداً (10¹² Ω)</td></tr>
+          <tr><td>سرعة التبديل</td><td>متوسطة</td><td>عالية جداً (MHz)</td></tr>
+          <tr><td>R_DS(on)</td><td>—</td><td>ميلي أوم (كفاءة عالية)</td></tr>
+          <tr><td>الكفاءة الحرارية</td><td>متوسطة</td><td>ممتازة</td></tr>
+          <tr><td>السعر للقدرة العالية</td><td>أعلى</td><td>أرخص</td></tr>
+        </tbody></table>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 65%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>MOSFET للمايكروكنترولر</span></div>
+      <div class="content-area">
+        <h2>Logic Level MOSFET — المهم لـ Arduino</h2>
+        <p>كثير من الـ MOSFETs تحتاج جهد بوابة 10V للتشبع الكامل. لكن Arduino يخرج 5V فقط (وESP32 يخرج 3.3V)! لذلك نختار <strong>Logic Level MOSFET</strong> الذي يتشبع عند V_GS = 5V أو حتى 3.3V.</p>
+        <table>
+          <tbody><tr><th>الرقم</th><th>النوع</th><th>I_D max</th><th>V_DS max</th><th>R_DS(on)</th><th>V_GS Logic</th></tr>
+          <tr><td>IRLZ44N</td><td>N-Ch</td><td>47A</td><td>55V</td><td>22mΩ</td><td>5V ✓</td></tr>
+          <tr><td>IRL540</td><td>N-Ch</td><td>28A</td><td>100V</td><td>77mΩ</td><td>5V ✓</td></tr>
+          <tr><td>IRF520</td><td>N-Ch</td><td>9.7A</td><td>100V</td><td>270mΩ</td><td>10V ✗</td></tr>
+          <tr><td>AO3400</td><td>SMD N-Ch</td><td>5.7A</td><td>30V</td><td>30mΩ</td><td>3.3V ✓</td></tr>
+        </tbody></table>
+        <div class="box box-info">
+          <div class="box-title">💡 ملاحظة: حرف L بعد IR</div>
+          <p>في سلسلة International Rectifier (IR)، يدل حرف <strong>L</strong> على Logic Level. IRLZ44N (مع L) جيد لـ Arduino، أما IRFZ44N (بدون L) فيحتاج 10V.</p>
+        </div>
+        <h2>دارلنجتون (Darlington Pair)</h2>
+        <p>ترانزستوران مدمجان بحيث خرج الأول يدخل قاعدة الثاني. النتيجة: ربح ضخم جداً = β1 × β2. إذا كان كل واحد ربحه 100، الربح الكلي = 10,000! يستخدم لقيادة أحمال ضخمة (محركات قوية، ريليهات صناعية) من إشارة قاعدة ضعيفة جداً. شهير منها: TIP120, TIP122 (ربح &gt; 1000، تيار 5A).</p>
+        <h2>تطبيقات الترانزستور كمضخم</h2>
+        <h3>1) Common Emitter (مضخم الباعث المشترك)</h3>
+        <p>الأكثر شيوعاً للتضخيم. الإشارة تدخل القاعدة، تخرج المضخمة (مع انعكاس طور 180°) من المجمع. ربح متوسط للجهد، ربح متوسط للتيار، ربح كلي عالٍ للقدرة.</p>
+        <h3>2) Common Collector (المتابع - Emitter Follower)</h3>
+        <p>الإشارة تدخل القاعدة وتخرج من الباعث. ربح الجهد ≈ 1 (لا تضخيم جهد)، لكن ربح تيار عالٍ. يستخدم لمطابقة الممانعة (Buffering).</p>
+        <h3>3) Common Base</h3>
+        <p>نادر، يستخدم في الترددات العالية جداً (RF) لخصائصه السرعة العالية.</p>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 67%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 14: الثايرستورات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 14: الثايرستورات والترياك (Thyristors)</h1>
+          <div class="chapter-summary">عناصر القدرة العالية وعالم التحكم في 220V.</div>
+        </div>
+        <h2>عائلة الثايرستورات</h2>
+        <p>الثايرستور (Thyristor) عائلة من العناصر شبه الموصلة ذات 4 طبقات (PNPN) أو أكثر، تستخدم للتحكم بتيارات كبيرة جداً (تصل لآلاف الأمبيرات وعشرات الكيلو فولت!) في الصناعة الثقيلة، نقل الطاقة، تحكم المحركات، التسخين، الإضاءة المنزلية.</p>
+        <h2>SCR — المقوم السيليكوني المتحكم</h2>
+        <p>Silicon Controlled Rectifier هو الثايرستور الأشهر. أطرافه: الأنود (A)، الكاثود (K)، البوابة (G). يعمل في اتجاه واحد فقط (مثل الثنائي).</p>
+        <h3>كيف يعمل SCR</h3>
+        <ol>
+          <li>افتراضياً مغلق (لا يمرر التيار) حتى مع وجود جهد عليه.</li>
+          <li>عند تطبيق نبضة موجبة قصيرة على البوابة (G)، "ينطلق" SCR ويبدأ التوصيل من A إلى K.</li>
+          <li>المهم جداً: حتى لو أُزيلت إشارة البوابة، يبقى SCR موصلاً (حالة Latch).</li>
+          <li>الطريقة الوحيدة لإيقافه: تقليل التيار المار فيه إلى أقل من <strong>تيار الإمساك (Holding Current)</strong>، أو عكس قطبية الجهد.</li>
+        </ol>
+        <h2>التحكم بزاوية الطور (Phase Control)</h2>
+        <p>تستخدم SCR للتحكم في القدرة الموصلة لحمل (سخان، لمبة) عن طريق توقيت إطلاقه. إذا أطلقناه مبكراً في كل نصف موجة، يمر تيار كثير. وإذا أخرناه، يمر تيار قليل. هذا هو مبدأ <strong>ديمر الإضاءة (Dimmer)</strong>.</p>
+        <h2>DIAC — الثنائي المتجاوب الاتجاه</h2>
+        <p>ثنائي ثنائي الاتجاه. لا يوصل في أي اتجاه حتى يتجاوز الجهد عليه قيمة الانهيار (V_BO ≈ 30V)، ثم ينهار ويوصل التيار مع انخفاض جهده فوراً. يستخدم بشكل أساسي لإطلاق TRIAC.</p>
+        <h2>TRIAC — الثايرستور ثنائي الاتجاه</h2>
+        <p>Triode for Alternating Current. يشبه SCR لكنه ثنائي الاتجاه؛ يستطيع التحكم بنصفي موجة الـ AC. أطرافه: MT1، MT2، G. يستخدم على نطاق واسع في:</p>
+        <ul>
+          <li>التحكم في التيار المتردد المنزلي 220V.</li>
+          <li>تشغيل المحركات بسرعات متغيرة.</li>
+          <li>ديمر الإضاءة الكلاسيكي.</li>
+          <li>التحكم بدرجة حرارة السخانات.</li>
+        </ul>
+        <p>أرقام شهيرة: BT136 (4A)، BTA16 (16A)، BTA41 (40A لتطبيقات صناعية).</p>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ تحذير الجهد العالي</div>
+          <p>التعامل مع 220V خطر جداً. لا تجرب دوائر TRIAC إلا بعد تأمين كامل: عزل، فيوز، عدم لمس الدائرة عند التشغيل. ينصح للمبتدئين البدء بـ Optocoupler لعزل دائرة التحكم عن دائرة 220V.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 69%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 15: الريليهات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 15: الريليهات والمفاتيح</h1>
+          <div class="chapter-summary">المفتاح الكهرومغناطيسي الذي يربط عالم الإشارات بعالم القدرة.</div>
+        </div>
+        <h2>الريليه (Relay) — المفتاح الكهرومغناطيسي</h2>
+        <p>الريليه مفتاح تتحكم به الكهرباء بدلاً من اليد. يتكون من ملف كهرومغناطيسي عند تغذيته يولد مغناطيسية تجذب ذراعاً معدنياً (Armature) فينتقل من حالة لأخرى، فيفتح أو يغلق نقاط تلامس قد تكون منعزلة كهربائياً تماماً عن الملف.</p>
+        <p><strong>الفائدة الكبرى:</strong> التحكم في دائرة قدرة عالية (220V، 10A) عبر إشارة ضعيفة جداً (5V، 50mA من Arduino).</p>
+        <h2>أطراف الريليه</h2>
+        <ul>
+          <li><strong>طرفا الملف (Coil):</strong> هنا تطبق التغذية لتنشيط الريليه (5V، 12V، 24V حسب النوع).</li>
+          <li><strong>المشترك (Common - C / COM):</strong> الطرف الرئيسي الذي يتنقل بين الحالتين.</li>
+          <li><strong>NO (Normally Open):</strong> مفتوح في الحالة الطبيعية، يغلق عند التنشيط.</li>
+          <li><strong>NC (Normally Closed):</strong> مغلق في الحالة الطبيعية، يفتح عند التنشيط.</li>
+        </ul>
+        <h2>أنواع الريليهات حسب التكوين</h2>
+        <table>
+          <tbody><tr><th>الكود</th><th>الاسم الكامل</th><th>الوظيفة</th></tr>
+          <tr><td>SPST</td><td>Single Pole Single Throw</td><td>مفتاح ON/OFF بسيط</td></tr>
+          <tr><td>SPDT</td><td>Single Pole Double Throw</td><td>طرف مشترك يتنقل بين NO و NC</td></tr>
+          <tr><td>DPDT</td><td>Double Pole Double Throw</td><td>مفتاحان مزدوجان يعملان معاً</td></tr>
+        </tbody></table>
+        <h2>الريليه ذو الحالة الصلبة (SSR - Solid State Relay)</h2>
+        <p>يقوم بنفس وظيفة الريليه التقليدي لكن باستخدام TRIAC أو MOSFET بدلاً من الأجزاء الميكانيكية، مع عازل ضوئي للعزل. <strong>المميزات:</strong> صامت تماماً، عمر أطول جداً (مئات الملايين من المرات)، تبديل أسرع، لا توجد شرارة. <strong>العيوب:</strong> أغلى، يحتاج تبريداً، تيار تسرب صغير في حالة الفصل.</p>
+        <h2>أنواع المفاتيح اليدوية</h2>
+        <ul>
+          <li><strong>Push-Button:</strong> يعمل أثناء الضغط فقط (NO أو NC).</li>
+          <li><strong>Toggle:</strong> يبقى في وضعه (للأعلى أو للأسفل).</li>
+          <li><strong>Slide:</strong> ينزلق بين موضعين.</li>
+          <li><strong>DIP Switch:</strong> مجموعة مفاتيح صغيرة على PCB لإعدادات.</li>
+          <li><strong>Rotary:</strong> يدور لاختيار وضعيات متعددة.</li>
+          <li><strong>Microswitch:</strong> حساس جداً، للكشف الميكانيكي (نهاية حركة، حماية).</li>
+        </ul>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page part-cover">
+      <div class="part-number">الباب الثالث</div>
+      <h1 class="part-title">الدوائر المتكاملة<br>والمنطق الرقمي</h1>
+      <svg width="220" height="100" viewBox="0 0 220 100" style="margin-top: 20mm">
+        <rect x="60" y="20" width="100" height="60" rx="8" fill="var(--navy)" stroke="var(--gold)" stroke-width="2" style="animation: glow 3s infinite"></rect>
+        <text x="110" y="58" font-family="JetBrains Mono" font-size="20" fill="var(--gold)" text-anchor="middle" font-weight="bold">IC</text>
+        <g fill="var(--coral)">
+          <rect x="50" y="30" width="10" height="4"></rect><rect x="50" y="44" width="10" height="4"></rect>
+          <rect x="50" y="58" width="10" height="4"></rect><rect x="50" y="72" width="10" height="4"></rect>
+          <rect x="160" y="30" width="10" height="4"></rect><rect x="160" y="44" width="10" height="4"></rect>
+          <rect x="160" y="58" width="10" height="4"></rect><rect x="160" y="72" width="10" height="4"></rect>
+        </g>
+      </svg>
+      <p style="margin-top: 20mm; font-size: 14pt; color: var(--navy); max-width: 80%">
+        من العناصر المنفردة إلى الشرائح الذكية. هنا نلتقي بالـ 555 الأسطوري، Op-Amp السحري، ومنظمات الجهد التي تشغل كل دائرة آردوينو في العالم.
+      </p>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 71%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 16: الدوائر المتكاملة</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 16: مدخل إلى الدوائر المتكاملة (ICs)</h1>
+          <div class="chapter-summary">شرائح صغيرة تحوي ملايين الترانزستورات.</div>
+        </div>
+        <h2>ما هي الدائرة المتكاملة؟</h2>
+        <p>الدائرة المتكاملة (Integrated Circuit) أو "Chip" هي دائرة إلكترونية كاملة (تحتوي على آلاف أو مليارات الترانزستورات والمقاومات والمكثفات) مصنّعة على شريحة سيليكون واحدة بحجم بضعة مليمترات. هذا الاختراع — الذي ابتكره <strong>جاك كيلبي</strong> و<strong>روبرت نويس</strong> عام 1958 — قلب موازين الإلكترونيات وسمح بميلاد الحاسوب الحديث والهاتف الذكي والإنترنت.</p>
+        <h2>أنواع تغليف الـ ICs</h2>
+        <ul>
+          <li><strong>DIP (Dual Inline Package):</strong> العبوة الكلاسيكية بأرجل في صفين، تركب على Breadboard. سهلة جداً للهواة.</li>
+          <li><strong>SOIC (Small Outline IC):</strong> SMD مشابهة لـ DIP لكن أصغر، تلحم على سطح PCB.</li>
+          <li><strong>QFP / TQFP:</strong> مربعة بأرجل على الجوانب الأربعة، تستخدم للمعالجات.</li>
+          <li><strong>BGA (Ball Grid Array):</strong> كرات صغيرة من اللحام تحت العبوة. مستخدمة في المعالجات والذواكر الحديثة.</li>
+          <li><strong>QFN/MLF:</strong> مدمجة جداً، أرجل تحت العبوة.</li>
+        </ul>
+        <h2>تصنيف الـ ICs حسب الوظيفة</h2>
+        <ul>
+          <li><strong>تماثلية (Analog):</strong> مكبرات (Op-Amps)، منظمات جهد (78XX)، مقارنات.</li>
+          <li><strong>رقمية (Digital):</strong> بوابات منطقية، فليب فلوب، عدّادات، ذواكر، معالجات.</li>
+          <li><strong>مختلطة (Mixed-Signal):</strong> ADC، DAC، الميكروكنترولر.</li>
+          <li><strong>قدرة (Power):</strong> منظمات تبديل، قائدات MOSFET، Inverters.</li>
+        </ul>
+        <div class="box box-info">
+          <div class="box-title">💡 قانون مور</div>
+          <p>صاغه Gordon Moore عام 1965: عدد الترانزستورات في الـ IC يتضاعف كل عامين تقريباً. هذا القانون استمر يتحقق لأكثر من 50 سنة (وإن بدأ يتباطأ مؤخراً).</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 73%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 17: المؤقت 555</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 17: المؤقت 555 الأسطوري</h1>
+          <div class="chapter-summary">الـ IC الأشهر في تاريخ الإلكترونيات.</div>
+        </div>
+        <h2>قصة الـ 555</h2>
+        <p>صممه <strong>هانز كاميزند</strong> (Hans Camenzind) في شركة Signetics عام 1972. ما زال يُنتج بعد 50 عاماً وتُباع منه <strong>مليارات</strong> من النسخ سنوياً! يحتوي داخلياً على مقارنين (Comparators)، فليب فلوب، ترانزستور تفريغ، ومقسم جهد ثلاثي. يعمل مؤقتاً أو مذبذباً بدقة عالية.</p>
+        <h2>أرجل الـ 555</h2>
+        <table>
+          <tbody><tr><th>الرجل</th><th>الاسم</th><th>الوظيفة</th></tr>
+          <tr><td>1</td><td>GND</td><td>الأرضي (سالب التغذية)</td></tr>
+          <tr><td>2</td><td>Trigger</td><td>إذا انخفض الجهد لأقل من 1/3 Vcc تنطلق الدائرة</td></tr>
+          <tr><td>3</td><td>Output</td><td>الخرج (يصل تياره لـ 200mA)</td></tr>
+          <tr><td>4</td><td>Reset</td><td>وضع 0 يصفر الخرج فوراً (تربط بـ Vcc عند عدم الاستخدام)</td></tr>
+          <tr><td>5</td><td>Control</td><td>للتحكم بمستوى المقارنة الداخلي (تربط بمكثف 10nF للأرضي)</td></tr>
+          <tr><td>6</td><td>Threshold</td><td>إذا تجاوز الجهد 2/3 Vcc يُرجع الخرج لـ 0</td></tr>
+          <tr><td>7</td><td>Discharge</td><td>طرف ترانزستور تفريغ داخلي</td></tr>
+          <tr><td>8</td><td>Vcc</td><td>موجب التغذية (4.5V إلى 16V)</td></tr>
+        </tbody></table>
+        <div class="svg-container">
+          <svg width="280" height="200" viewBox="0 0 280 200">
+            <rect x="80" y="30" width="120" height="140" rx="5" fill="var(--navy)" stroke="var(--gold)" stroke-width="2"></rect>
+            <circle cx="140" cy="40" r="4" fill="var(--gold)"></circle>
+            <text x="140" y="110" font-family="JetBrains Mono" font-size="22" fill="var(--gold)" text-anchor="middle" font-weight="bold">555</text>
+            <g font-family="Cairo" font-size="9" fill="var(--navy)">
+              <line x1="80" y1="55" x2="50" y2="55" stroke="var(--navy)" stroke-width="1"></line><text x="45" y="58" text-anchor="end">GND</text>
+              <line x1="80" y1="80" x2="50" y2="80" stroke="var(--navy)" stroke-width="1"></line><text x="45" y="83" text-anchor="end">TRIG</text>
+              <line x1="80" y1="105" x2="50" y2="105" stroke="var(--navy)" stroke-width="1"></line><text x="45" y="108" text-anchor="end">OUT</text>
+              <line x1="80" y1="130" x2="50" y2="130" stroke="var(--navy)" stroke-width="1"></line><text x="45" y="133" text-anchor="end">RST</text>
+              <line x1="200" y1="55" x2="230" y2="55" stroke="var(--navy)" stroke-width="1"></line><text x="235" y="58">Vcc</text>
+              <line x1="200" y1="80" x2="230" y2="80" stroke="var(--navy)" stroke-width="1"></line><text x="235" y="83">DIS</text>
+              <line x1="200" y1="105" x2="230" y2="105" stroke="var(--navy)" stroke-width="1"></line><text x="235" y="108">THR</text>
+              <line x1="200" y1="130" x2="230" y2="130" stroke="var(--navy)" stroke-width="1"></line><text x="235" y="133">CTL</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 75%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>أنماط الـ 555</span></div>
+      <div class="content-area">
+        <h2>أنماط تشغيل الـ 555</h2>
+        <h3>1) النمط الأحادي (Monostable - One Shot)</h3>
+        <p>عند الضغط على زر الإطلاق، يخرج الـ 555 نبضة واحدة بزمن محدد، ثم يعود لـ 0. مثل تايمر: اضغط لإضاءة المصباح لمدة 30 ثانية ثم ينطفئ تلقائياً.</p>
+        <div class="box box-formula">
+          <div class="box-title">📐 معادلة Monostable</div>
+          <div class="formula-text">T = 1.1 × R × C</div>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال</div>
+          <p>R = 100kΩ، C = 10μF<br>T = 1.1 × 100,000 × 0.00001 = <strong>1.1 ثانية</strong></p>
+        </div>
+        <h3>2) النمط المستقر (Astable - Oscillator)</h3>
+        <p>أكثر نمط استخداماً. يولد موجة مربعة مستمرة بتردد محدد. يستخدم في:</p>
+        <ul>
+          <li>مومضات LED (Flashers).</li>
+          <li>توليد إشارات الساعة (Clock Signals).</li>
+          <li>تنبيهات صوتية وأجهزة إنذار.</li>
+          <li>توليد PWM للتحكم في سرعة المحركات.</li>
+          <li>مولدات نغمات الموسيقى البسيطة.</li>
+        </ul>
+        <div class="box box-formula">
+          <div class="box-title">📐 معادلات Astable</div>
+          <div class="formula-text">t_HIGH = 0.693 × (R1 + R2) × C<br>t_LOW = 0.693 × R2 × C<br>f = 1.44 / [(R1 + 2R2) × C]</div>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال: تصميم وامض LED بتردد 1Hz</div>
+          <p>أريد تردد f = 1Hz. اختر C = 10μF. لـ Duty Cycle قريب من 50%، استخدم R1 = 1kΩ و R2 = 68kΩ.<br>f = 1.44 / [(1k + 136k) × 10μ] ≈ <strong>1.05 Hz</strong> ✓</p>
+        </div>
+        <h3>3) النمط ثنائي الاستقرار (Bistable - Flip Flop)</h3>
+        <p>يعمل كذاكرة مفتاحية. ضغطة زر تجعل الخرج 1، وضغطة زر آخر تجعله 0 (مثل مفتاح إضاءة كهربائي بضغطة واحدة).</p>
+        <h2>المؤقت 556 و 558</h2>
+        <p>الـ 556 هو ببساطة 555 مزدوج (شريحتان من الـ 555 في عبوة 14 رجلاً). يستخدم عندما نحتاج مؤقتين في دائرة مدمجة. الـ 558 هو رباعي 555 (4 شرائح في علبة واحدة).</p>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 77%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 18: مكبرات العمليات</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 18: مكبرات العمليات (Op-Amps)</h1>
+          <div class="chapter-summary">السكين السويسري للإلكترونيات التماثلية.</div>
+        </div>
+        <h2>ما هو Op-Amp؟</h2>
+        <p>Operational Amplifier — مضخم تفاضلي عالي الربح (يصل لـ 100,000 ضعف!) مع ممانعة دخل عالية وممانعة خرج منخفضة. يأخذ فرق الجهد بين دخلين (V+ و V-) ويضخمه. أشهر رقم تاريخياً: <strong>μA741</strong>. أرقام حديثة: LM358 (Dual)، LM324 (Quad)، TL081/TL082، MCP6002 (Rail-to-Rail).</p>
+        <h2>الخواص المثالية والحقيقية</h2>
+        <table>
+          <tbody><tr><th>الخاصية</th><th>المثالي</th><th>الحقيقي (741)</th></tr>
+          <tr><td>الربح المفتوح</td><td>∞</td><td>200,000</td></tr>
+          <tr><td>ممانعة الدخل</td><td>∞</td><td>2 MΩ</td></tr>
+          <tr><td>ممانعة الخرج</td><td>0</td><td>75 Ω</td></tr>
+          <tr><td>عرض النطاق</td><td>∞</td><td>1 MHz</td></tr>
+          <tr><td>Slew Rate</td><td>∞</td><td>0.5 V/μs</td></tr>
+        </tbody></table>
+        <h2>التطبيقات الأساسية لـ Op-Amp</h2>
+        <h3>1) المضخم العاكس (Inverting Amplifier)</h3>
+        <p>الإشارة تدخل على V−، الخرج معكوس الطور. ربحه دقيق ومحدد.</p>
+        <span class="formula-text" style="display:block;text-align:center;margin:10px;">Gain = − R_f / R_in</span>
+        <h3>2) المضخم غير العاكس (Non-Inverting)</h3>
+        <p>الإشارة تدخل على V+، الخرج بنفس الطور.</p>
+        <span class="formula-text" style="display:block;text-align:center;margin:10px;">Gain = 1 + (R_f / R1)</span>
+        <h3>3) المتابع (Voltage Follower / Buffer)</h3>
+        <p>Gain = 1 بدون تضخيم، لكن لعزل المراحل ومطابقة الممانعة. مهم جداً لقراءة حساسات حساسة.</p>
+        <h3>4) المقارن (Comparator)</h3>
+        <p>يقارن جهدين ويعطي خرجاً HIGH أو LOW. أساس دوائر الإنذار، الحساسات الرقمية، حساس درجة الحرارة بنقطة عتبة.</p>
+        <h3>5) الجامع، الطارح، التكاملي، التفاضلي</h3>
+        <p>عمليات رياضية حقيقية على الإشارات، أساس الحاسبات التماثلية القديمة وما زالت تستخدم في المرشحات وأنظمة التحكم.</p>
+        <div class="box box-tip">
+          <div class="box-title">✓ نصيحة احترافية</div>
+          <p>للمشاريع التي تعمل على بطارية واحدة (تغذية أحادية)، استخدم Op-Amp من نوع <strong>Single-Supply</strong> أو <strong>Rail-to-Rail</strong> مثل MCP6002 أو LM358، وليس 741 الذي يحتاج ±15V.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 79%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 19: منظمات الجهد</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 19: منظمات الجهد الخطية والمبدلة</h1>
+          <div class="chapter-summary">القلب النابض لكل مصدر تغذية.</div>
+        </div>
+        <h2>منظمات الجهد الخطية (Linear Regulators)</h2>
+        <p>دوائر متكاملة وظيفتها أخذ جهد دخل غير منتظم (مثل خرج قنطرة بعد التنعيم) وإعطاء جهد خرج ثابت ومستقر. مبدأ العمل: ترانزستور قائد يهدر الفرق بين الجهدين على شكل حرارة.</p>
+        <h3>سلسلة 78XX (موجب)</h3>
+        <table>
+          <tbody><tr><th>الرقم</th><th>جهد الخرج</th><th>أقصى تيار</th><th>الحد الأدنى لجهد الدخل</th></tr>
+          <tr><td>7805</td><td>+5 V</td><td>1 A</td><td>7 V</td></tr>
+          <tr><td>7806</td><td>+6 V</td><td>1 A</td><td>8 V</td></tr>
+          <tr><td>7809</td><td>+9 V</td><td>1 A</td><td>11 V</td></tr>
+          <tr><td>7812</td><td>+12 V</td><td>1 A</td><td>14.5 V</td></tr>
+          <tr><td>7815</td><td>+15 V</td><td>1 A</td><td>17.5 V</td></tr>
+          <tr><td>7824</td><td>+24 V</td><td>1 A</td><td>27 V</td></tr>
+        </tbody></table>
+        <h3>سلسلة 79XX (سالب)</h3>
+        <p>نفس السلسلة لكن جهود سالبة (-5V, -9V, -12V) لتغذية الدوائر التي تحتاج تغذية ثنائية القطبية مثل المضخمات العملياتية.</p>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ مشكلة: الإهدار الحراري</div>
+          <p>منظمات 78XX خطية، تتخلص من فرق الجهد كحرارة! إذا غذيت 7805 بـ 12V لتيار 1A: القدرة المهدرة = (12-5) × 1 = <strong>7 واط</strong>. هذه قدرة كبيرة وستحرق المنظم بدون مشتت حراري (Heatsink).</p>
+        </div>
+        <h2>LM317 — منظم متغير</h2>
+        <p>منظم جهد متغير من 1.25V إلى 37V. يحتاج مقاومة ثابتة ومقاومة متغيرة لضبط الخرج:</p>
+        <span class="formula-text" style="display:block;text-align:center;margin:10px;">V_out = 1.25 × (1 + R2/R1)</span>
+        <h2>منظمات Switching (المبدلة)</h2>
+        <p>مبدأ مختلف تماماً: تشغل وتطفئ التيار بسرعة عالية (kHz أو MHz)، فتعطي جهداً متوسطاً عند مستوى محدد بدقة. <strong>الكفاءة 90%+</strong> مقابل 30-60% فقط للمنظمات الخطية!</p>
+        <h3>الأنواع الرئيسية</h3>
+        <ul>
+          <li><strong>Buck (Step-Down):</strong> يخفض الجهد. مثال: LM2596، MP1584، MP2307.</li>
+          <li><strong>Boost (Step-Up):</strong> يرفع الجهد. مثال: MT3608، XL6009.</li>
+          <li><strong>Buck-Boost:</strong> يرفع أو يخفض حسب الحاجة. مثال: LM2577.</li>
+          <li><strong>SEPIC:</strong> ينظم بدقة سواء كان الدخل أعلى أو أقل من الخرج.</li>
+        </ul>
+        <div class="box box-tip">
+          <div class="box-title">✓ متى تستخدم Buck بدلاً من 7805؟</div>
+          <p>إذا كان فرق الجهد كبيراً (مثلاً 24V إلى 5V) أو التيار عالياً (1A+)، Buck Converter أفضل بكثير: يوفر 70%+ من الطاقة، لا يسخن، لا يحتاج مشتت حراري كبير.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 81%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>الفصل 20: البوابات المنطقية</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>الفصل 20: البوابات المنطقية الرقمية</h1>
+          <div class="chapter-summary">لبنات بناء كل المعالجات والذواكر في العالم.</div>
+        </div>
+        <h2>المنطق الرقمي الأساسي</h2>
+        <p>في عالم الإلكترونيات الرقمية، توجد فقط حالتان: <strong>0</strong> (LOW، 0V، False) و<strong>1</strong> (HIGH، 5V، True). البوابات المنطقية هي دوائر تأخذ مدخلاً أو أكثر وتنتج خرجاً واحداً وفق قاعدة منطقية محددة.</p>
+        <h2>البوابات السبع الأساسية</h2>
+        <table>
+          <tbody><tr><th>البوابة</th><th>الرمز</th><th>المعادلة</th><th>السلوك</th></tr>
+          <tr><td>AND</td><td>D شكل</td><td>Y = A · B</td><td>1 فقط إذا كل المداخل = 1</td></tr>
+          <tr><td>OR</td><td>سهم منحني</td><td>Y = A + B</td><td>1 إذا أي مدخل = 1</td></tr>
+          <tr><td>NOT (Inverter)</td><td>مثلث مع دائرة</td><td>Y = Ā</td><td>عكس المدخل</td></tr>
+          <tr><td>NAND</td><td>AND مع دائرة</td><td>Y = (A · B)'</td><td>عكس AND</td></tr>
+          <tr><td>NOR</td><td>OR مع دائرة</td><td>Y = (A + B)'</td><td>عكس OR</td></tr>
+          <tr><td>XOR</td><td>OR مع قوس</td><td>Y = A ⊕ B</td><td>1 إذا اختلف المدخلان</td></tr>
+          <tr><td>XNOR</td><td>XOR مع دائرة</td><td>Y = (A ⊕ B)'</td><td>1 إذا تشابها</td></tr>
+        </tbody></table>
+        <h2>جداول الحقيقة (Truth Tables)</h2>
+        <table>
+          <tbody><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th></tr>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+        </tbody></table>
+        <h2>عائلات البوابات الشهيرة</h2>
+        <ul>
+          <li><strong>سلسلة 74XX (TTL):</strong> الكلاسيكية، 5V. مثل: 7400 (NAND)، 7404 (NOT)، 7408 (AND)، 7432 (OR)، 7486 (XOR).</li>
+          <li><strong>سلسلة 74HC (CMOS عالية السرعة):</strong> 2-6V، استهلاك أقل، أكثر شيوعاً اليوم.</li>
+          <li><strong>سلسلة 4000 (CMOS):</strong> 3-15V، استهلاك منخفض جداً.</li>
+        </ul>
+        <div class="box box-info">
+          <div class="box-title">💡 ملاحظة جوهرية</div>
+          <p>NAND و NOR تسميان "البوابات الشاملة" (Universal Gates). يمكن بناء أي بوابة أخرى من هذا الزوج فقط. كل المعالجات الحديثة مبنية أساساً من ملايين بوابات NAND.</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 83%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>فليب فلوب والعدّادات</span></div>
+      <div class="content-area">
+        <h2>الفليب فلوب (Flip-Flops) — الذاكرة الرقمية</h2>
+        <p>الفليب فلوب دائرة منطقية لها حالتان مستقرتان (0 أو 1)، وتحتفظ بحالتها حتى يأتيها أمر بالتغيير. هي اللبنة الأساسية لكل ذاكرة رقمية في العالم: من المسجلات (Registers) داخل المعالج إلى ذواكر RAM.</p>
+        <h3>أنواع الفليب فلوب</h3>
+        <ul>
+          <li><strong>SR Flip-Flop:</strong> مدخلان Set و Reset.</li>
+          <li><strong>D Flip-Flop:</strong> مدخل Data واحد + clock. الأكثر استخداماً.</li>
+          <li><strong>JK Flip-Flop:</strong> عام جداً، يحل مشكلة الحالة المحظورة في SR.</li>
+          <li><strong>T Flip-Flop:</strong> Toggle، يقلب حالته في كل نبضة ساعة.</li>
+        </ul>
+        <h2>العدّادات (Counters)</h2>
+        <p>سلسلة من فليب فلوبات T متصلة لتعد النبضات. تُقسم إلى:</p>
+        <ul>
+          <li><strong>عدّاد متزامن (Synchronous):</strong> كل الفليب فلوبات تستلم نبضة الساعة معاً. سريع.</li>
+          <li><strong>عدّاد غير متزامن (Asynchronous / Ripple):</strong> النبضة تنتقل من فليب لآخر. أبطأ لكن أبسط.</li>
+        </ul>
+        <h2>أرقام شهيرة</h2>
+        <table>
+          <tbody><tr><th>الرقم</th><th>النوع</th><th>الوظيفة</th></tr>
+          <tr><td>7474</td><td>Dual D Flip-Flop</td><td>تسجيلات بسيطة</td></tr>
+          <tr><td>7476</td><td>Dual JK Flip-Flop</td><td>عدّادات</td></tr>
+          <tr><td>74LS90</td><td>عدّاد عشري</td><td>عدّاد 0-9</td></tr>
+          <tr><td>74LS192</td><td>عدّاد بإتجاهين</td><td>عدّاد صاعد/هابط</td></tr>
+          <tr><td>74LS164/165</td><td>Shift Register</td><td>تحويل serial-parallel</td></tr>
+          <tr><td>74HC595</td><td>Shift Register</td><td>توسعة خرج Arduino (الأشهر)</td></tr>
+        </tbody></table>
+        <div class="box box-info">
+          <div class="box-title">💡 الـ 74HC595 ولماذا هو سحري لـ Arduino</div>
+          <p>الـ 74HC595 يأخذ بيانات تسلسلية من 3 أرجل في Arduino ويحولها إلى 8 خرجات متوازية. باستخدام Shift Registers متتالية يمكنك التحكم بـ 64 LED أو أكثر بـ 3 أرجل فقط من Arduino!</p>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 85%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>ADC و DAC</span></div>
+      <div class="content-area">
+        <h2>الجسر بين العالمين: ADC و DAC</h2>
+        <p>العالم الحقيقي تماثلي (الصوت، الضوء، الحرارة، الضغط...) لكن المعالجات رقمية. لذلك نحتاج محولات بين العالمين:</p>
+        <h3>ADC — Analog to Digital Converter</h3>
+        <p>يحول إشارة تماثلية (جهد متغير) إلى رقم رقمي يفهمه المعالج. خصائص أساسية:</p>
+        <ul>
+          <li><strong>الدقة (Resolution):</strong> عدد البتات. 8-bit = 256 مستوى، 10-bit (Arduino) = 1024 مستوى، 12-bit (ESP32) = 4096 مستوى، 16-bit = 65536 مستوى.</li>
+          <li><strong>السرعة (Sample Rate):</strong> عدد القراءات في الثانية. مثلاً Arduino UNO ADC يقرأ ~9.6 kHz.</li>
+          <li><strong>الجهد المرجعي (V_ref):</strong> أعلى جهد يقرأه ADC = أعلى رقم.</li>
+        </ul>
+        <div class="box box-formula">
+          <div class="box-title">📐 معادلة ADC</div>
+          <div class="formula-text">Digital_Value = (V_in / V_ref) × (2^n − 1)</div>
+        </div>
+        <div class="box box-example">
+          <div class="box-title">🔬 مثال</div>
+          <p>Arduino (10-bit، Vref = 5V) يقرأ جهد 2.5V:<br>Digital = (2.5 / 5) × 1023 = <strong>511.5 ≈ 512</strong></p>
+        </div>
+        <h3>DAC — Digital to Analog Converter</h3>
+        <p>عكس ADC: يحول رقماً رقمياً إلى جهد تماثلي. تطبيقات: تشغيل الصوت، توليد موجات، تحكم تماثلي بالمحركات.</p>
+        <h3>أرقام شهيرة</h3>
+        <table>
+          <tbody><tr><th>الرقم</th><th>النوع</th><th>الدقة</th><th>الواجهة</th></tr>
+          <tr><td>ADS1115</td><td>ADC</td><td>16-bit</td><td>I2C</td></tr>
+          <tr><td>MCP3008</td><td>ADC 8-channel</td><td>10-bit</td><td>SPI</td></tr>
+          <tr><td>MCP4725</td><td>DAC</td><td>12-bit</td><td>I2C</td></tr>
+          <tr><td>PCM5102</td><td>Audio DAC</td><td>32-bit</td><td>I2S</td></tr>
+        </tbody></table>
+        <h2>PWM كبديل لـ DAC</h2>
+        <p>تقنية ذكية: بدلاً من DAC حقيقي، نطفئ ونشغل خرجاً رقمياً بسرعة عالية. متوسط الجهد = نسبة وقت ON. مع مرشح RC بسيط نحصل على إشارة تماثلية ناعمة. هذا ما يفعله Arduino في analogWrite().</p>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 87%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>مشروع: مصدر تغذية</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>مشروع تطبيقي شامل: مصدر تغذية كامل 5V</h1>
+          <div class="chapter-summary">جمع كل ما تعلمناه في دائرة واحدة احترافية.</div>
+        </div>
+        <p>هذا المشروع يجمع كل مفاهيم الباب الثالث: محول، ثنائيات، مكثفات، منظم 78XX. الهدف: تحويل 220V AC إلى 5V DC مستقر لتشغيل Arduino أو أي دائرة 5V.</p>
+        <h2>المراحل الخمس</h2>
+        <ol>
+          <li><strong>المحول (Transformer):</strong> يخفض من 220V AC إلى 9V AC.</li>
+          <li><strong>القنطرة (Bridge Rectifier):</strong> 4 ثنائيات (أو شريحة قنطرة) تحول AC إلى DC نابض.</li>
+          <li><strong>التنعيم (Smoothing):</strong> مكثف كيميائي 1000μF / 25V ينعم النبض إلى DC شبه ثابت.</li>
+          <li><strong>التنظيم (Regulation):</strong> 7805 يثبت الخرج عند 5V بالضبط.</li>
+          <li><strong>التصفية النهائية (Final Filtering):</strong> مكثف 100nF لإزالة ضوضاء الترددات العالية + مكثف 10μF للاستقرار.</li>
+        </ol>
+        <h2>قائمة المكونات</h2>
+        <table>
+          <tbody><tr><th>المكون</th><th>القيمة</th><th>الكمية</th><th>الملاحظات</th></tr>
+          <tr><td>محول</td><td>220V/9V، 1A</td><td>1</td><td>توروكسي للجودة</td></tr>
+          <tr><td>قنطرة تقويم</td><td>1A أو 4× 1N4007</td><td>1</td><td>KBP01 أو W04G</td></tr>
+          <tr><td>مكثف تنعيم</td><td>1000μF / 25V</td><td>1</td><td>إلكتروليتي</td></tr>
+          <tr><td>مكثف ربط</td><td>0.33μF / 50V</td><td>1</td><td>سيراميك أو فيلم</td></tr>
+          <tr><td>منظم</td><td>7805</td><td>1</td><td>مع مشتت حراري</td></tr>
+          <tr><td>مكثف خرج</td><td>10μF / 16V</td><td>1</td><td>إلكتروليتي</td></tr>
+          <tr><td>مكثف ترشيح</td><td>0.1μF / 50V</td><td>1</td><td>سيراميك (104)</td></tr>
+          <tr><td>LED مؤشر</td><td>أحمر 5mm</td><td>1</td><td>مع 220Ω</td></tr>
+          <tr><td>فيوز</td><td>500mA</td><td>1</td><td>على دخل 220V</td></tr>
+        </tbody></table>
+        <div class="box box-warn">
+          <div class="box-title">⚠️ تحذيرات السلامة</div>
+          <p>1) دخل 220V يجب عزله تماماً (علبة بلاستيكية، خراطة على PCB). 2) ضع فيوزاً على الدخل. 3) لا تشغل بدون مشتت حراري إذا التيار &gt; 200mA. 4) قم بالتفريغ اليدوي لمكثف التنعيم قبل أي عمل (مقاومة 1kΩ بين أطرافه لـ 5 ثوانٍ).</p>
+        </div>
+        <div class="remember-box">
+          <h3>💎 ما تعلمته في هذا المشروع</h3>
+          <ul>
+            <li>كيف يعمل محول كهربائي.</li>
+            <li>تحويل AC إلى DC بقنطرة.</li>
+            <li>دور كل مكثف في الدائرة.</li>
+            <li>عمل منظم خطي 78XX وحدوده الحرارية.</li>
+            <li>قواعد السلامة في 220V.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+
+    
+    <div class="page">
+      <div class="progress-bar" style="width: 90%"></div>
+      <div class="header"><span>موسوعة الإلكترونيات والأردوينو والـ ESP32</span><span>ختام الباب الثاني والثالث</span></div>
+      <div class="content-area">
+        <div class="chapter-header-box">
+          <h1>ختام: من العنصر إلى النظام</h1>
+          <div class="chapter-summary">ما الذي ستجده في الأبواب القادمة؟</div>
+        </div>
+        <p>وصلنا الآن إلى نقطة فاصلة في رحلتنا. لقد تعلمنا في الأبواب الثلاثة الأولى:</p>
+        <ul>
+          <li>أساسيات الكهرباء وقوانينها (الباب الأول).</li>
+          <li>كل عنصر إلكتروني منفرد: المقاومات، المكثفات، الملفات، الثنائيات، الترانزستورات، الثايرستورات (الباب الثاني).</li>
+          <li>الدوائر المتكاملة الأساسية: 555، Op-Amp، منظمات الجهد، البوابات المنطقية، ADC/DAC (الباب الثالث).</li>
+        </ul>
+        <p>الآن، نحن مستعدون للقفزة الكبرى: <strong>من الإلكترونيات التماثلية والرقمية البسيطة إلى عالم المعالجات الذكية القابلة للبرمجة</strong>.</p>
+        <h2>ماذا ينتظرك في الأبواب القادمة؟</h2>
+        <div class="box box-info">
+          <div class="box-title">📚 الباب الرابع: Arduino من الصفر للاحتراف</div>
+          <p>سنغوص في عالم Arduino كاملاً: من ما هي اللوحة، إلى تنصيب IDE، كتابة أول برنامج، التحكم بالـ LEDs والمحركات، قراءة الحساسات، استخدام بروتوكولات الاتصال (UART, I2C, SPI). 12 فصلاً متكاملاً.</p>
+        </div>
+        <div class="box box-info">
+          <div class="box-title">📚 الباب الخامس: ESP32 و IoT</div>
+          <p>الترقية الحقيقية إلى عصر إنترنت الأشياء. سنكتشف ESP32 المعجزة: 240MHz، Wi-Fi، Bluetooth، Dual Core. سنبني خوادم ويب، نتحكم في الأجهزة عبر الإنترنت، وندخل عالم MQTT والبيانات السحابية.</p>
+        </div>
+        <div class="box box-info">
+          <div class="box-title">📚 الباب السادس: الميكانيكا والتحكم الحركي</div>
+          <p>كيف نحرك العالم؟ محركات DC، مكبرات قيادة L298N، السيرفو، المحركات الخطوية، التروس، البكرات، وانتقال الحركة. أساس بناء الروبوتات والـ CNC.</p>
+        </div>
+        <div class="box box-info">
+          <div class="box-title">📚 الباب السابع: 30+ مشروع تطبيقي</div>
+          <p>تتويج الكتاب: مشاريع كاملة من الفكرة إلى التنفيذ، تجمع كل ما تعلمته. من إنذار ليزر بسيط إلى محطة طقس IoT متصلة بالسحابة.</p>
+        </div>
+        <div class="remember-box">
+          <h3>💎 رسالة ختامية</h3>
+          <ul>
+            <li>تذكر: كل مهندس عظيم بدأ من LED ومقاومة وبطارية.</li>
+            <li>الفهم العميق للأساسيات أهم من حفظ مئات الأرقام.</li>
+            <li>طبق كل دائرة على Breadboard قبل المتابعة.</li>
+            <li>لا تخف من الفشل — كل مكون احترق هو درس.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer"><span>ص <span class="page-num"></span> من ٣٠٠</span><span>موسوعة الإلكترونيات</span></div>
+    </div>
+  
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body></html>
